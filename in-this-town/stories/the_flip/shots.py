@@ -744,19 +744,29 @@ def s22():
 
 
 def s23():
-    """'It was a giant silver wall, with ridges. Like the side of a coin.'"""
+    """'It was a giant silver wall, with ridges. Like the side of a coin.' — from just past the edge, looking back at
+    the ridged rim face-on, Sam and Biscuit tiny on top of it for scale; slow sideways track along the curve."""
     f0, f1 = K.shot_range("ridges", "ridges")
     town = edge_world()
-    c, t = kit.cam_rig(24)
-    fill = B.point_light((47.0, -4.0, 0.0), energy=2500, color=(1.0, 0.95, 0.9), radius=3.0)
-    for o in (c, t, fill):
+    sam = S.sam_char((40.9, 1.4, 0.16), rot_z=r(90))
+    sam.face_track(f0, f1, [(f0, "shocked")])
+    sam.pose(f0, arm_l=(-20, 0, 10), arm_r=(-20, 0, -10))
+    cat = S.make_cat("Biscuit", (41.0, -0.4, 0.06), rot_z=r(100), scale=1.2)
+    S.cat_expr(cat, f0, "bored")
+    fill = B.point_light((47.5, 0.5, -0.5), energy=2200, color=(1.0, 0.95, 0.9), radius=3.0)
+    rimk = B.point_light((44.0, -6.0, 2.5), energy=900, color=(0.75, 0.85, 1.0), radius=2.0)
+    for o in (sam.root, cat["root"], fill, rimk):
         B.attach(o, town.root)
-    B.roll(c, t, 1, 0)
-    B.cam_move(c, t, [
-        (f0, (43.0, -6.0, -0.5), (42.2, 4.0, -2.0), 26),
-        (f1, (44.5, -3.0, -1.0), (42.2, 8.0, -2.0), 24),
-    ])
+    M0 = B.world_matrix(town.root)
     edge_pose(town, f0)
+    M = B.world_matrix(town.root) @ M0.inverted()
+    P = lambda p: tuple(M @ B.Vector(p))  # noqa: E731
+    c, t = cam(24)
+    B.cam_move(c, t, [
+        (f0, P((47.5, -4.5, -3.6)), P((41.8, 0.8, -0.8)), 24),
+        (f1, P((47.0, 4.0, -3.2)), P((41.8, 0.4, -0.6)), 22),
+    ])
+    B.roll(c, t, f0, -90)
     B.handheld(c, 0.015, 18)
     return f0, f1
 
