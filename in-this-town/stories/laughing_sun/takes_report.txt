@@ -1,0 +1,76 @@
+hook         pick hook_t0.wav      score 0.00 wer 0.00 pv 5.6 f0 225 dur 3.24 | In this town, the sun only shines when somebody laughs.
+              alt hook_t1.wav      score 0.00 wer 0.00 pv 5.2 dur 2.78
+guy          pick guy_t0.wav       score 0.00 wer 0.00 pv 6.0 f0 219 dur 4.01 | See that guy? He's a professional comedian. He's basically our electric company.
+              alt guy_t1.wav       score 0.83 wer 0.08 pv 4.7 dur 4.20
+leo          pick leo_t0.wav       score 0.00 wer 0.00 pv 6.0 f0 208 dur 3.16 | My name is Leo and I am the least funny person in town.
+              alt leo_t1.wav       score 0.00 wer 0.00 pv 6.2 dur 3.66
+leo2         pick leo2_t0.wav      score 0.00 wer 0.00 pv 7.5 f0 249 dur 4.04 | My jokes are so bad.  The moon came out at lunchtime once just to leave.
+              alt leo2_t1.wav      score 0.10 wer 0.00 pv 6.0 dur 3.19
+rules        pick rules_t0.wav     score 0.00 wer 0.00 pv 6.2 f0 223 dur 3.46 | Here's how it works.  Rich people hire clowns to follow them around.
+              alt rules_t1.wav     score 0.00 wer 0.00 pv 5.2 dur 3.46
+normal       pick normal_t1.wav    score 0.00 wer 0.00 pv 5.6 f0 224 dur 1.47 | normal people tickle each other.
+              alt normal_t0.wav    score 1.20 wer 0.00 pv 5.4 dur 3.12
+night        pick night_t0.wav     score 0.00 wer 0.00 pv 6.6 f0 210 dur 3.31 | At night, everybody goes to sleep, so it gets dark, obviously.
+              alt night_t1.wav     score 0.00 wer 0.00 pv 5.3 dur 4.20
+grandma      pick grandma_t1.wav   score 0.71 wer 0.00 pv 3.3 f0 208 dur 3.39 | My grandma laughs at everything. She's basically a power plant.
+              alt grandma_t0.wav   score 2.00 wer 0.20 pv 7.1 dur 3.45
+fish         pick fish_t0.wav      score 1.11 wer 0.11 pv 4.8 f0 216 dur 2.72 | and my goldfish noodle has never laughed, not once.
+              alt fish_t1.wav      score 1.11 wer 0.11 pv 5.2 dur 3.30
+              alt fish_t2.wav      score 1.11 wer 0.11 pv 5.1 dur 3.21
+              alt fish_t3.wav      score 1.11 wer 0.11 pv 5.0 dur 2.82
+fish2        pick fish2_t1.wav     score 0.22 wer 0.00 pv 4.1 f0 262 dur 1.29 | I think he knows something.
+              alt fish2_t0.wav     score 0.32 wer 0.00 pv 6.5 dur 1.02
+morning      pick morning_t0.wav   score 0.00 wer 0.00 pv 5.2 f0 242 dur 2.17 | But one morning, the sun didn't come up.
+              alt morning_t1.wav   score 0.00 wer 0.00 pv 7.0 dur 1.88
+jokes        pick jokes_t0.wav     score 0.00 wer 0.00 pv 6.1 f0 256 dur 4.20 | People told jokes, nothing.  The comedians did their best stuff, nothing.
+              alt jokes_t1.wav     score 0.00 wer 0.00 pv 4.6 dur 4.01
+gma2         pick gma2_t0.wav      score 0.00 wer 0.00 pv 7.4 f0 237 dur 3.11 | Grandma laughed so hard, she pulled a muscle, still nothing.
+              alt gma2_t1.wav      score 0.00 wer 0.00 pv 6.9 dur 3.23
+owls         pick owls_t0.wav      score 0.00 wer 0.00 pv 5.4 f0 202 dur 3.34 | By day three, it was so dark, even the owls were complaining.
+              alt owls_t1.wav      score 0.83 wer 0.08 pv 5.5 dur 3.61
+mayor        pick mayor_t1.wav     score 0.19 wer 0.00 pv 4.2 f0 214 dur 1.71 | So, the mayor made an announcement.
+              alt mayor_t0.wav     score 1.42 wer 0.00 pv 2.1 dur 1.50
+mayor_line   pick mayor_line_t0.wav score 0.00 wer 0.00 pv 3.3 f0 134 dur 3.46 | Whoever makes the sun laugh gets to be mayor for a day!
+              alt mayor_line_t1.wav score 0.00 wer 0.00 pv 4.8 dur 2.94
+chaos        pick chaos_t0.wav     score 0.00 wer 0.00 pv 6.2 f0 259 dur 4.81 | It was chaos, clown cannons, joke machines, a guy slipped on a banana on purpose.
+              alt chaos_t1.wav     score 0.00 wer 0.00 pv 5.1 dur 5.06
+twice        pick twice_t2.wav     score 0.28 wer 0.00 pv 4.0 f0 315 dur 0.98 | He did it twice.
+              alt twice_t1.wav     score 0.98 wer 0.00 pv 2.9 dur 0.99
+              alt twice_t3.wav     score 1.02 wer 0.00 pv 3.7 dur 0.78
+              alt twice_t0.wav     score 10.00 wer 1.00 pv 6.9 dur 1.08
+nothing      pick nothing_t0.wav   score 0.00 wer 0.00 pv 4.9 f0 216 dur 1.10 | The sun didn't even flicker.
+              alt nothing_t1.wav   score 0.62 wer 0.00 pv 3.5 dur 1.57
+climb        pick climb_t0.wav     score 0.00 wer 0.00 pv 6.6 f0 193 dur 4.42 | So I grabbed Noodle, climbed the tallest hill in town,  and I looked behind the mountains.
+              alt climb_t1.wav     score 2.00 wer 0.20 pv 6.3 dur 3.74
+sun          pick sun_t0.wav       score 0.83 wer 0.08 pv 6.7 f0 229 dur 3.79 | And there it was.  The sun.  It wasn't broken.  It wasn't sick.
+              alt sun_t1.wav       score 1.74 wer 0.17 pv 4.4 dur 3.02
+bored        pick bored_t2.wav     score 0.00 wer 0.00 pv 6.5 f0 154 dur 1.62 | It was just bored.
+              alt bored_t0.wav     score 2.50 wer 0.25 pv 6.0 dur 1.38
+              alt bored_t3.wav     score 2.57 wer 0.25 pv 5.3 dur 1.70
+              alt bored_t1.wav     score 2.62 wer 0.25 pv 4.3 dur 1.33
+heard        pick heard_t1.wav     score 0.00 wer 0.00 pv 5.7 f0 202 dur 3.05 | It had heard every joke in this town 10,000 times.
+              alt heard_t0.wav     score 0.97 wer 0.09 pv 4.4 dur 3.02
+leo3         pick leo3_t0.wav      score 0.50 wer 0.05 pv 4.8 f0 253 dur 5.97 | and I'm the least funny person in town.  But I had one joke nobody had ever heard,  because it's terrible.
+              alt leo3_t1.wav      score 0.50 wer 0.05 pv 5.4 dur 5.57
+joke         pick joke_t0.wav      score 0.00 wer 0.00 pv 4.9 f0 245 dur 1.64 | Why did the sun go to school?
+              alt joke_t1.wav      score 0.19 wer 0.00 pv 5.6 dur 1.46
+punch        pick punch_t3.wav     score 1.69 wer 0.00 pv 1.7 f0 339 dur 0.83 | to get brighter!
+              alt punch_t2.wav     score 3.33 wer 0.33 pv 5.7 dur 1.03
+              alt punch_t1.wav     score 10.79 wer 1.00 pv 3.2 dur 0.80
+              alt punch_t0.wav     score 17.00 wer 1.67 pv 4.0 dur 0.85
+silence      pick silence_t1.wav   score 0.00 wer 0.00 pv 7.0 f0 241 dur 1.43 | Silence. Then a snort.
+              alt silence_t0.wav   score 8.11 wer 0.75 pv 5.9 dur 2.01
+laugh        pick laugh_t0.wav     score 1.25 wer 0.12 pv 5.6 f0 230 dur 2.37 | than the loudest laugh I have ever heard!
+              alt laugh_t1.wav     score 1.25 wer 0.12 pv 6.7 dur 2.78
+brightest    pick brightest_t0.wav score 0.00 wer 0.00 pv 6.1 f0 227 dur 2.49 | It was the brightest day in the history of our town.
+              alt brightest_t1.wav score 0.63 wer 0.00 pv 4.4 dur 2.13
+noodle       pick noodle_t0.wav    score 0.83 wer 0.08 pv 6.6 f0 235 dur 4.00 | And Noodle, he laughed so hard he blew bubbles for an hour.
+              alt noodle_t1.wav    score 1.67 wer 0.17 pv 6.2 dur 3.53
+clue         pick clue_t0.wav      score 0.00 wer 0.00 pv 6.2 f0 252 dur 4.67 | Turns out the sun only laughs at bad jokes.  Go back to the very first shot.  Look at the sun.
+              alt clue_t1.wav      score 0.50 wer 0.05 pv 5.5 dur 4.54
+yawn         pick yawn_t1.wav      score 0.93 wer 0.00 pv 3.6 f0 368 dur 0.94 | It's yawning.
+              alt yawn_t0.wav      score 10.00 wer 1.00 pv 7.6 dur 0.79
+tomorrow     pick tomorrow_t0.wav  score 0.53 wer 0.05 pv 4.7 f0 235 dur 4.14 | So if you want the sun to come out tomorrow,  write the worst joke you know in the comments.
+              alt tomorrow_t1.wav  score 0.57 wer 0.00 pv 5.7 dur 3.67
+hurry        pick hurry_t0.wav     score 1.67 wer 0.17 pv 5.6 f0 214 dur 1.51 | And hurry, it's getting dark again.
+              alt hurry_t1.wav     score 1.67 wer 0.17 pv 4.7 dur 2.01
