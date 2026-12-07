@@ -711,12 +711,15 @@ def s21():
     leo, fb = ridge_leo()
     leo.face_track(f0, f1, [(f0, "shocked")])
     B.point_light((0, 30, -6), energy=4000, color=(1.0, 0.8, 0.4), radius=8)
+    # keep Leo's back readable in the over-the-shoulder (otherwise a black blob): cool fill + warm sun-side rim
+    B.point_light((2.8, -6.0, 3.8), energy=260, color=(0.65, 0.75, 1.0), radius=1.5)
+    B.point_light((1.6, 2.5, 2.6), energy=220, color=(1.0, 0.8, 0.45), radius=0.8)
     fsn = T.fw("sun", "sun")
     c, t = cam(24)
     B.cam_move(c, t, [
         (f0, (1.6, -4.5, 2.6), (0.6, 0, 2.4), 28),
-        (fsn - 4, (1.4, -4.0, 2.8), (0.2, 42, -10), 24),
-        (f1, (1.2, -3.0, 2.9), (0, 42, -11), 22),
+        (fsn - 4, (1.5, -4.4, 4.4), (0.2, 42, -13), 24),
+        (f1, (1.3, -3.6, 4.8), (0, 42, -14), 22),
     ])
     B.handheld(c, 0.02, 16)
     return f0, f1
