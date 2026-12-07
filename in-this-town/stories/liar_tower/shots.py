@@ -693,14 +693,14 @@ def interior_stack(f0, f1):
     P.sign_board("t10", "I READ THE TERMS\nAND CONDITIONS", (0, 4.7, 2.7), parent=rooms[10], w=7.5, h=2.0, size=0.5)
     P.scroll_paper(rooms[10], (0, 0, 0))
     # floor 500: clock
-    P.sign_board("t500", "I'M 5 MINUTES AWAY", (-1.5, 4.7, 2.4), parent=rooms[500], w=6.8, h=1.2, size=0.5)
+    P.sign_board("t500", "I'M 5 MINUTES AWAY", (-0.6, 4.7, 2.4), parent=rooms[500], w=6.0, h=1.2, size=0.55)
     clk, hp, hm = P.wall_clock(rooms[500], (3.8, 4.68, 2.7))
     B.key(hp, "rotation_euler", f0, (0, 0, 0), interp="LINEAR")
     B.key(hp, "rotation_euler", f1, (0, 0, r(-360 * 6)), interp="LINEAR")
     B.key(hm, "rotation_euler", f0, (0, 0, 0), interp="LINEAR")
     B.key(hm, "rotation_euler", f1, (0, 0, r(-360 * 0.5)), interp="LINEAR")
     # floor 4000: treadmill, calendar
-    P.sign_board("t4000", "I'LL START ON MONDAY", (-1.2, 4.7, 2.5), parent=rooms[4000], w=6.8, h=1.2, size=0.5)
+    P.sign_board("t4000", "I'LL START ON MONDAY", (-0.6, 4.7, 2.5), parent=rooms[4000], w=6.0, h=1.2, size=0.5)
     P.treadmill(rooms[4000], (-3.5, 1.5, 0))
     cal = B.rbox("cal", (1.2, 0.08, 1.4), (4.0, 4.68, 2.4), "white", bevel=0.03, parent=rooms[4000])
     B.rbox("calt", (1.2, 0.1, 0.35), (0, 0, 0.55), "red", bevel=0.02, parent=cal)
@@ -865,8 +865,8 @@ def s25():
         (fb, (-2.0, -2.5, 2.8), (1.5, 2.6, 1.0), 24),
         (fp, (0.2, 0.3, 2.6), (1.5, 3.3, 1.3), 30),
         (fn, (1.2, 1.4, 2.4), (1.95, 3.35, 1.4), 34),
-        (fsaid, (1.6, 2.2, 2.15), (1.95, 3.35, 1.42), 40),
-        (f1, (1.75, 2.55, 2.0), (1.95, 3.35, 1.42), 44),
+        (fsaid, (1.6, 2.2, 2.15), (1.95, 3.35, 1.42), 33),
+        (f1, (1.75, 2.55, 2.0), (1.95, 3.35, 1.42), 34),
     ])
     B.handheld(cam, 0.01, 20)
     return f0, f1
