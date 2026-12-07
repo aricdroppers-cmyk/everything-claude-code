@@ -1,0 +1,40 @@
+"""Video 3 — 'The Flip'. Each line: (id, speaker, text, pause_after_sec, exaggeration)."""
+
+LINES = [
+    ("hook", "N", "In this town, every night at midnight, the whole town flips upside down.", 0.25, 1.05),
+    ("guy", "N", "See that guy? He forgot to tie down his couch. It's in space now.", 0.3, 1.1),
+    ("sam", "N", "My name is Sam, and I have survived four thousand flips.", 0.12, 1.05),
+    ("sam2", "N", "I've only fallen off the ceiling twice.", 0.3, 1.05),
+    ("rules", "N", "Here's how it works. At eleven fifty-nine, everybody grabs something.", 0.1, 1.05),
+    ("rich", "N", "Rich people have houses on both sides of the ground, so they never have to move.", 0.1, 1.05),
+    ("normal", "N", "Normal people have seatbelts on their beds.", 0.1, 1.05),
+    ("grandma", "N", "My grandma sleeps in a hammock. She hasn't noticed in sixty years.", 0.3, 1.1),
+    ("cat", "N", "And my cat, Biscuit, always lands on her feet.", 0.1, 1.0),
+    ("cat2", "N", "She's the only one who has never been surprised. Not once.", 0.35, 0.95),
+    ("why", "N", "Nobody knows why it happens. The scientists have one theory: the town hates us.", 0.35, 1.05),
+    ("tuesday", "N", "But last Tuesday, at midnight, the town started to flip...", 0.2, 0.9),
+    ("stopped", "N", "and stopped. Halfway. Sideways.", 0.3, 1.0),
+    ("left", "N", "Gravity went left.", 0.2, 1.1),
+    ("slide", "N", "Cars slid into the lake. The bakery slid into the bank. The mayor's toupee slid into the next town.", 0.3, 1.1),
+    ("mayor", "N", "So the mayor made an announcement.", 0.1, 1.0),
+    ("mayor_line", "MAYOR", "Whoever fixes the town, gets a lifetime supply of seatbelts!", 0.25, 1.1),
+    ("tried", "N", "People pushed. People pulled. Someone tried a really big magnet.", 0.15, 1.05),
+    ("nothing", "N", "Nothing moved.", 0.3, 0.9),
+    ("biscuit", "N", "Except Biscuit. She walked straight down the street, like nothing was wrong.", 0.15, 1.0),
+    ("follow", "N", "So I followed her. All the way to the edge of town.", 0.3, 1.0),
+    ("edge", "N", "Nobody had ever been to the edge. And now I know why.", 0.2, 0.9),
+    ("ridges", "N", "It was a giant silver wall, with ridges. Like the side of a coin.", 0.2, 0.95),
+    ("coin", "N", "Because it was a coin. Our whole town is on one side of a giant coin.", 0.3, 1.05),
+    ("flips", "N", "Every midnight, somebody flips us. And last Tuesday... we landed on our edge.", 0.35, 1.0),
+    ("push", "N", "Then Biscuit walked right up to the edge, looked at me... and pushed.", 0.4, 1.0),
+    ("fell", "N", "The whole town tipped, and fell, and landed flat! Heads up.", 0.3, 1.2),
+    ("saved", "N", "Biscuit saved the town. The mayor gave her the seatbelts. She knocked them off the table.", 0.35, 1.1),
+    ("practice", "N", "And now I finally get it. Cats don't push things off tables to be mean. They're practicing.", 0.35, 1.05),
+    ("clue", "N", "Go back to the very first shot. Look at Biscuit.", 0.3, 1.0),
+    ("end", "N", "She's been training for this her whole life. So... heads, or tails?", 0.8, 1.0),
+]
+
+VOICES = {
+    "N": {"engine": "cbx", "prompt": "narrator", "cfg": 0.35},
+    "MAYOR": {"engine": "cbx", "prompt": "mayor", "cfg": 0.4},
+}

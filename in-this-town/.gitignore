@@ -1,0 +1,8 @@
+stories/*/frames/
+stories/*/voice/
+stories/*/*.wav
+stories/*/mix*/
+stories/*/audio*/
+__pycache__/
+*.blend
+*.blend1

@@ -1,0 +1,43 @@
+"""Video 2 — 'The Laughing Sun'. Each line: (id, speaker, text, pause_after_sec, exaggeration)."""
+
+LINES = [
+    ("hook", "N", "In this town, the sun only shines when somebody laughs.", 0.25, 1.05),
+    ("guy", "N", "See that guy? He's a professional comedian. He's basically our electric company.", 0.3, 1.05),
+    ("leo", "N", "My name is Leo, and I am the least funny person in town.", 0.12, 1.05),
+    ("leo2", "N", "My jokes are so bad, the moon came out at lunchtime once, just to leave.", 0.3, 1.1),
+    ("rules", "N", "Here's how it works. Rich people hire clowns to follow them around.", 0.1, 1.05),
+    ("normal", "N", "Normal people tickle each other.", 0.1, 1.05),
+    ("night", "N", "At night, everybody goes to sleep. So it gets dark. Obviously.", 0.3, 1.0),
+    ("grandma", "N", "My grandma laughs at everything. She's basically a power plant.", 0.3, 1.1),
+    ("fish", "N", "And my goldfish, Noodle, has never laughed. Not once.", 0.12, 1.0),
+    ("fish2", "N", "I think he knows something.", 0.4, 0.95),
+    ("morning", "N", "But one morning, the sun didn't come up.", 0.2, 0.9),
+    ("jokes", "N", "People told jokes. Nothing. The comedians did their best stuff. Nothing.", 0.15, 1.0),
+    ("gma2", "N", "Grandma laughed so hard she pulled a muscle. Still nothing.", 0.3, 1.05),
+    ("owls", "N", "By day three, it was so dark, even the owls were complaining.", 0.3, 1.05),
+    ("mayor", "N", "So the mayor made an announcement.", 0.1, 1.0),
+    ("mayor_line", "MAYOR", "Whoever makes the sun laugh, gets to be mayor for a day!", 0.25, 1.1),
+    ("chaos", "N", "It was chaos. Clown cannons. Joke machines. A guy slipped on a banana on purpose.", 0.15, 1.1),
+    ("twice", "N", "Twice.", 0.3, 1.0),
+    ("nothing", "N", "The sun didn't even flicker.", 0.3, 0.9),
+    ("climb", "N", "So I grabbed Noodle, climbed the tallest hill in town, and I looked behind the mountains.", 0.25, 1.0),
+    ("sun", "N", "And there it was. The sun. It wasn't broken. It wasn't sick.", 0.2, 0.9),
+    ("bored", "N", "It was bored.", 0.3, 1.0),
+    ("heard", "N", "It had heard every joke in this town ten thousand times.", 0.3, 1.0),
+    ("leo3", "N", "And I'm the least funny person in town. But I had one joke nobody had ever heard. Because it's terrible.", 0.3, 1.05),
+    ("joke", "N", "Why did the sun go to school?", 0.6, 1.0),
+    ("punch", "N", "To get brighter.", 0.7, 1.0),
+    ("silence", "N", "Silence. Then a snort.", 0.15, 1.0),
+    ("laugh", "N", "Then the loudest laugh I have ever heard!", 0.3, 1.2),
+    ("brightest", "N", "It was the brightest day in the history of our town.", 0.25, 1.15),
+    ("noodle", "N", "And Noodle? He laughed so hard he blew bubbles for an hour.", 0.35, 1.1),
+    ("clue", "N", "Turns out, the sun only laughs at bad jokes. Go back to the very first shot. Look at the sun.", 0.1, 1.0),
+    ("yawn", "N", "It's yawning.", 0.4, 1.0),
+    ("tomorrow", "N", "So if you want the sun to come up tomorrow, write the worst joke you know in the comments.", 0.15, 1.05),
+    ("hurry", "N", "And hurry. It's getting dark again.", 0.8, 0.9),
+]
+
+VOICES = {
+    "N": {"engine": "cbx", "prompt": "narrator", "cfg": 0.35},
+    "MAYOR": {"engine": "cbx", "prompt": "mayor", "cfg": 0.4},
+}
