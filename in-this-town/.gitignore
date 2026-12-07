@@ -6,3 +6,4 @@ stories/*/audio*/
 __pycache__/
 *.blend
 *.blend1
+stories/*/final*.mp4
