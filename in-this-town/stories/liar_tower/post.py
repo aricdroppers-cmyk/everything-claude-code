@@ -106,7 +106,7 @@ def music_automation(tm):
 NO_CAPTIONS = []
 
 # replay insert: play the first shot again, zoomed on the mystery tower with a red circle
-REPLAY_BOX = (540, 520, 2.2)  # center x, center y (1080x1920 space), zoom
+REPLAY_BOX = (860, 430, 1.8)  # center x, center y (1080x1920 space), zoom — the purple tower
 
 
 def inserts(tm):
@@ -134,9 +134,9 @@ def inserts(tm):
         for y in range(0, H, 6):
             d.line([(0, y), (W, y)], fill=(0, 0, 0), width=1)
         if k > 0.9:
-            rr = 230 + 12 * math.sin(k * 10)
+            rr = 400 + 12 * math.sin(k * 10)
             ccx, ccy = (cx - x0) * W / cw, (cy - y0) * H / ch
-            d.ellipse([ccx - rr * 0.7, ccy - rr, ccx + rr * 0.7, ccy + rr], outline=(255, 40, 40), width=12)
+            d.ellipse([ccx - rr * 0.55, ccy - rr, ccx + rr * 0.55, ccy + rr], outline=(255, 40, 40), width=12)
         d.text((60, 120), "REPLAY  1st SHOT", font=font, fill=(255, 255, 255), stroke_width=5, stroke_fill=(0, 0, 0))
         if int(k * 2) % 2 == 0:
             d.ellipse([W - 130, 125, W - 80, 175], fill=(255, 40, 40))
