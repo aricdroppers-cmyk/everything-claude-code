@@ -35,10 +35,20 @@ def cam(lens=24):
     return kit.cam_rig(lens)
 
 
+FLIPROLL = 1
+
+
 def attached_cam(town, lens=24):
     c, t = kit.cam_rig(lens)
-    B.attach(c, town.root)
-    B.attach(t, town.root)
+    # parent relative to the coin's REST pose (flat, heads up): camera keys are then in rest-town coordinates
+    # and the camera rides along with the coin. (matrix_basis otherwise holds whatever pose was keyed last.)
+    root = town.root
+    keep_rot, keep_loc = tuple(root.rotation_euler), tuple(root.location)
+    root.rotation_euler = (0, 0, 0)
+    root.location = (0, 0, -S.COIN_T / 2)
+    B.attach(c, root)
+    B.attach(t, root)
+    root.rotation_euler, root.location = keep_rot, keep_loc
     B.roll(c, t, 1, 0)
     return c, t
 
@@ -433,6 +443,9 @@ def s12():
         (ffl - 4, (8, -12, 6), (0, 10, 3), 22),
         (f1, (9, -13, 6), (0, 10, 3), 22),
     ])
+    # counter-roll so the viewer SEES the town tip over (camera rides with the coin)
+    B.roll(c, t, ffl - 6, 0)
+    B.roll(c, t, f1, FLIPROLL * 55)
     B.handheld(c, 0.03, 14)
     return f0, f1
 
@@ -451,6 +464,8 @@ def s13():
         (f0, (9, -13, 6), (0, 10, 3), 22),
         (f1, (9.5, -14, 6.2), (0, 10, 3), 22),
     ])
+    for f, a in ((f0, 55), (fst, 92), (fst + 4, 88), (fst + 8, 90)):
+        B.roll(c, t, f, FLIPROLL * a)
     B.handheld(c, 0.06, 10)
     return f0, f1
 
@@ -483,10 +498,11 @@ def s14():
         (f0, (2, -12, 2.4), (2, 5, 2.4), 24),
         (f1, (2, -12.5, 2.4), (2, 5, 2.4), 24),
     ])
-    B.roll(c, t, f0, 0)
-    B.roll(c, t, fl - 4, 0)
-    B.roll(c, t, fl + 6, SIDE + 6)
-    B.roll(c, t, fl + 12, SIDE)
+    # continues s13: the view is already sideways; a jolt when gravity "goes left"
+    B.roll(c, t, f0, SIDE)
+    B.roll(c, t, fl - 2, SIDE)
+    B.roll(c, t, fl + 3, SIDE + 7)
+    B.roll(c, t, fl + 9, SIDE)
     B.handheld(c, 0.03, 12)
     return f0, f1
 
