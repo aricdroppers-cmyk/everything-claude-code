@@ -210,7 +210,9 @@ def sfx_impact(vel=1.0):
 
 
 def sfx_ding(vel=1.0, f=1568):
-    return glock(f, 1.5, vel * 2.0) + glock(f * 1.5, 1.2, vel * 0.8)
+    a, b = glock(f, 1.5, vel * 2.0), glock(f * 1.5, 1.2, vel * 0.8)
+    a[: len(b)] += b
+    return a
 
 
 def sfx_sparkle(vel=1.0, base=84):

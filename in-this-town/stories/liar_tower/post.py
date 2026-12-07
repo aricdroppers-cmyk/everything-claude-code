@@ -110,7 +110,7 @@ REPLAY_BOX = (540, 520, 2.2)  # center x, center y (1080x1920 space), zoom
 
 
 def inserts(tm):
-    t0 = tm.w("believe", "go", which=0)
+    t0 = tm.w("believe", "go", which=1)
     t1 = tm.e("grewplay") + 0.2
     font = ImageFont.truetype(os.path.join(HERE, "..", "..", "assets", "fonts", "Montserrat.ttf"), 64)
     font.set_variation_by_name(b"Black")

@@ -217,11 +217,12 @@ def main():
     rng = random.Random(1)
     last_img = None
     fx = P.fx(tm)
+    inserts = getattr(P, "inserts", lambda tm: [])(tm)
     for f in range(f_start, f_end + 1):
         t = (f - 1) / FPS
         img = None
         # inserts (e.g., replay) override
-        for ins in getattr(P, "inserts", lambda tm: [])(tm):
+        for ins in inserts:
             if ins["t0"] <= t < ins["t1"]:
                 img = ins["fn"](t, frame_src, W, H)
         if img is None:

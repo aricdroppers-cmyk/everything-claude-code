@@ -1,0 +1,62 @@
+hook         pick hook_t0.wav      score 0.00 wer 0.00 pv 5.4 f0 224 dur 3.74 | In this town, every night at midnight, the whole town flips upside down.
+              alt hook_t1.wav      score 0.00 wer 0.00 pv 7.4 dur 4.28
+guy          pick guy_t0.wav       score 0.00 wer 0.00 pv 5.1 f0 286 dur 3.46 | See that guy? He forgot to tie down his couch. It's in space now!
+              alt guy_t1.wav       score 0.00 wer 0.00 pv 4.6 dur 3.23
+sam          pick sam_t0.wav       score 0.00 wer 0.00 pv 6.8 f0 176 dur 3.55 | My name is Sam, and I have survived 4,000 flips!
+              alt sam_t1.wav       score 0.00 wer 0.00 pv 6.1 dur 3.80
+sam2         pick sam2_t0.wav      score 0.00 wer 0.00 pv 4.9 f0 195 dur 1.94 | I've only fallen off the ceiling twice.
+              alt sam2_t1.wav      score 0.35 wer 0.00 pv 3.9 dur 1.92
+rules        pick rules_t1.wav     score 0.00 wer 0.00 pv 5.4 f0 245 dur 3.75 | Here's how it works.  At 11.59, everybody grabs something.
+              alt rules_t0.wav     score 0.91 wer 0.09 pv 6.2 dur 3.11
+rich         pick rich_t1.wav      score 0.00 wer 0.00 pv 5.2 f0 184 dur 4.30 | Rich people have houses on both sides of the ground, so they never have to move.
+              alt rich_t0.wav      score 0.19 wer 0.00 pv 6.5 dur 3.34
+normal       pick normal_t1.wav    score 2.86 wer 0.29 pv 6.0 f0 176 dur 1.92 | normal people have seat belts on their beds.
+              alt normal_t0.wav    score 3.26 wer 0.29 pv 3.8 dur 1.88
+grandma      pick grandma_t0.wav   score 0.00 wer 0.00 pv 5.9 f0 251 dur 4.02 | My grandma sleeps in a hammock.  She hasn't noticed in 60 years.
+              alt grandma_t1.wav   score 0.15 wer 0.00 pv 4.3 dur 3.72
+cat          pick cat_t0.wav       score 1.11 wer 0.11 pv 6.8 f0 151 dur 3.12 | And my cat, Biscuit, always lands on her feet.
+              alt cat_t1.wav       score 1.11 wer 0.11 pv 5.1 dur 3.39
+cat2         pick cat2_t0.wav      score 0.00 wer 0.00 pv 6.3 f0 174 dur 3.65 | She's the only one who has never been surprised, not once.
+              alt cat2_t1.wav      score 0.00 wer 0.00 pv 4.9 dur 3.37
+why          pick why_t0.wav       score 0.00 wer 0.00 pv 6.4 f0 210 dur 4.00 | Nobody knows why it happens.  The scientists have one theory.  The town hates us.
+              alt why_t1.wav       score 0.00 wer 0.00 pv 5.8 dur 4.28
+tuesday      pick tuesday_t0.wav   score 0.00 wer 0.00 pv 5.3 f0 272 dur 3.30 | But last Tuesday, at midnight, the town started to flip.
+              alt tuesday_t1.wav   score 0.00 wer 0.00 pv 5.5 dur 3.32
+stopped      pick stopped_t0.wav   score 3.34 wer 0.25 pv 6.0 f0 248 dur 2.17 | and stopped, halfway, sideways.
+              alt stopped_t1.wav   score 3.80 wer 0.25 pv 6.6 dur 2.61
+left         pick left_t0.wav      score 0.08 wer 0.00 pv 4.4 f0 227 dur 1.22 | Gravity went left.
+              alt left_t1.wav      score 10.00 wer 1.00 pv 5.9 dur 0.94
+slide        pick slide_t1.wav     score 0.53 wer 0.05 pv 5.1 f0 230 dur 5.49 | Cars slid into the lake, the bakeries slid into the bank, the mayor's toupee slid into  the next town.
+              alt slide_t0.wav     score 1.05 wer 0.11 pv 5.7 dur 5.25
+mayor        pick mayor_t1.wav     score 0.19 wer 0.00 pv 4.2 f0 214 dur 1.71 | So, the mayor made an announcement.
+              alt mayor_t0.wav     score 1.42 wer 0.00 pv 2.1 dur 1.50
+mayor_line   pick mayor_line_t0.wav score 2.00 wer 0.20 pv 2.3 f0 139 dur 3.44 | Whoever fixes the town gets a lifetime supply of seat belts.
+              alt mayor_line_t1.wav score 2.00 wer 0.20 pv 2.6 dur 3.61
+tried        pick tried_t0.wav     score 0.00 wer 0.00 pv 5.2 f0 269 dur 3.45 | People pushed, people pulled, someone tried a really big magnet.
+              alt tried_t1.wav     score 0.00 wer 0.00 pv 5.3 dur 3.53
+nothing      pick nothing_t0.wav   score 0.80 wer 0.00 pv 4.2 f0 197 dur 1.01 | Nothing moved.
+              alt nothing_t1.wav   score 20.00 wer 2.00 pv 4.7 dur 0.61
+biscuit      pick biscuit_t0.wav   score 0.00 wer 0.00 pv 6.6 f0 272 dur 3.90 | Except Biscuit, she walked straight down the street like nothing was wrong.
+              alt biscuit_t1.wav   score 0.00 wer 0.00 pv 5.7 dur 3.50
+follow       pick follow_t0.wav    score 0.00 wer 0.00 pv 6.4 f0 209 dur 2.80 | So I followed her all the way to the edge of town.
+              alt follow_t1.wav    score 0.37 wer 0.00 pv 5.7 dur 2.41
+edge         pick edge_t0.wav      score 0.00 wer 0.00 pv 5.1 f0 209 dur 2.82 | Nobody had ever been to the edge, and now I know why.
+              alt edge_t1.wav      score 0.00 wer 0.00 pv 5.1 dur 2.84
+ridges       pick ridges_t0.wav    score 0.00 wer 0.00 pv 4.9 f0 219 dur 4.01 | It was a giant silver wall with ridges like the side of a coin.
+              alt ridges_t1.wav    score 0.00 wer 0.00 pv 5.9 dur 3.35
+coin         pick coin_t0.wav      score 0.00 wer 0.00 pv 5.6 f0 232 dur 4.11 | because it was a coin.  Our whole town is on one side of a giant coin.
+              alt coin_t1.wav      score 3.12 wer 0.31 pv 5.7 dur 4.02
+flips        pick flips_t0.wav     score 0.05 wer 0.00 pv 4.4 f0 230 dur 3.82 | Every midnight, somebody flips us, and last Tuesday, we landed on our edge.
+              alt flips_t1.wav     score 0.83 wer 0.08 pv 4.8 dur 4.47
+push         pick push_t1.wav      score 0.00 wer 0.00 pv 5.5 f0 231 dur 4.36 | Then Biscuit walked right up to the edge, looked at me, and pushed.
+              alt push_t0.wav      score 0.83 wer 0.08 pv 6.3 dur 3.02
+fell         pick fell_t0.wav      score 0.09 wer 0.00 pv 5.7 f0 266 dur 3.84 | The whole town tipped and fell and landed flat.  Heads up!
+              alt fell_t1.wav      score 1.46 wer 0.11 pv 5.6 dur 4.16
+saved        pick saved_t0.wav     score 0.00 wer 0.00 pv 5.7 f0 212 dur 4.30 | Biscuit saved the town.  The mayor gave her the seatbelts.  She knocked them off the table.
+              alt saved_t1.wav     score 0.00 wer 0.00 pv 6.3 dur 4.38
+practice     pick practice_t0.wav  score 0.59 wer 0.06 pv 6.5 f0 156 dur 4.17 | And now I finally get it.  Cats don't push things off tables to be mean.  They're practicing.
+              alt practice_t1.wav  score 0.59 wer 0.06 pv 5.3 dur 4.56
+clue         pick clue_t0.wav      score 0.00 wer 0.00 pv 5.2 f0 220 dur 3.06 | go back to the very first shot.  Look at Biscuit.
+              alt clue_t1.wav      score 0.00 wer 0.00 pv 6.3 dur 2.51
+end          pick end_t1.wav       score 0.00 wer 0.00 pv 5.3 f0 223 dur 3.26 | She's been training for this her whole life.  So, heads or tails?
+              alt end_t0.wav       score 0.83 wer 0.08 pv 6.3 dur 4.33
