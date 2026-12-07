@@ -122,7 +122,7 @@ def music_automation(tm):
 
 NO_CAPTIONS = []
 # s01: Biscuit pushes the mug off the wall at +16 frames
-REPLAY = dict(rel=(2, 40), box=(500, 1000, 1.6), ring=(0.8, 0.9, 260))
+REPLAY = dict(rel=(4, 28), box=(620, 860, 1.5), ring=(1.0, 0.9, 300), slow=0.6)
 
 
 def inserts(tm):
