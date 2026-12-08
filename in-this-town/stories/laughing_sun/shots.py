@@ -359,12 +359,13 @@ def s09():
 
 
 def s10():
-    """'I think he knows something.'"""
+    """'He just stares at me. Judging.' — deadpan stare, then a slow, judgy squint."""
     f0, f1 = K.shot_range("fish2", "fish2")
     fish_room("day")
     fb = S.fishbowl("bowl", (-0.2, 1.55, 0.8))
-    S.fish_expr(fb, f0, "suspicious")
-    S.fish_expr(fb, f0 + 24, "smug")
+    fj = T.fw("fish2", "judging")
+    S.fish_expr(fb, f0, "bored")
+    S.fish_expr(fb, fj - 2, "suspicious")
     B.key(fb["fish"], "location", f0, (0, 0, 0.4))
     B.key(fb["fish"], "location", f1, (0, -0.06, 0.42))
     B.key(fb["fish"], "rotation_euler", f0, (0, 0, r(-12)))

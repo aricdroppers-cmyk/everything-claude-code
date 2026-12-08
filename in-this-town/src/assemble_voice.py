@@ -3,6 +3,7 @@
 python3 src/assemble_voice.py stories/<name> [--force id=take,...]
 """
 import argparse
+import math
 import importlib.util
 import json
 import os
@@ -86,6 +87,9 @@ def trim(a, thr_db=-42, keep=0.03):
     return a[s:e], s
 
 
+NARR_F0 = 225.0  # typical narrator pitch (Hz) across all three stories
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
@@ -123,6 +127,9 @@ def main():
             if spk == "N":
                 score += max(0, 4.5 - pv) * 0.6 + max(0, pv - 8.5) * 0.6
             score += max(0, wps - 4.6) * 1.0 + max(0, 2.4 - wps) * 1.5
+            if spk == "N" and f0:  # keep the narrator in one register: takes that drop/jump too far sound like another voice
+                dev = abs(math.log2(f0 / NARR_F0))
+                score += max(0, dev - 0.25) * 6.0
             scored.append((score, f, w, pv, f0, dur, hyp))
         scored.sort()
         if lid in force:

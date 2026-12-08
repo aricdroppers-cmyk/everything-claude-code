@@ -117,7 +117,7 @@ def inserts(tm):
 
     def fn(t, frame_src, W, H):
         k = t - t0
-        f = 1 + int(k * 30) % 60
+        f = 6 + int(k * 30 * 0.6) % 36  # slow-motion loop around the tower's jump (shot frames 6..41)
         src = frame_src.get(f)
         if not src:
             return None

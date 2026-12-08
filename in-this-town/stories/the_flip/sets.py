@@ -282,12 +282,20 @@ def bed_with_seatbelt(name, loc, rot_z=0.0):
     return R
 
 
-def chalkboard(loc, text, rot_z=0.0):
+def chalkboard(loc, text, rot_z=0.0, lines_at=None):
+    """lines_at: optional list of frames, one per text line -> each line pops on (written) at its frame."""
     R = B.empty("chalk", loc, rot=(0, 0, rot_z))
     B.rbox("cb_frame", (5.2, 0.2, 3.0), (0, 0, 0), "#8A5A33", bevel=0.06, parent=R)
     B.rbox("cb_board", (4.8, 0.22, 2.6), (0, -0.02, 0), "#1F3A2E", bevel=0.02, parent=R)
-    B.text_obj("cb_t", text, size=0.42, loc=(0, -0.15, 0), rot=(r(90), 0, 0), color="white", extrude=0.0, parent=R,
-               font="PatrickHand-Regular.ttf", emit=0.4)
+    if lines_at is None:
+        B.text_obj("cb_t", text, size=0.42, loc=(0, -0.15, 0), rot=(r(90), 0, 0), color="white", extrude=0.0, parent=R,
+                   font="PatrickHand-Regular.ttf", emit=0.4)
+        return R
+    lines = text.split("\n")
+    for i, (ln, f) in enumerate(zip(lines, lines_at)):
+        o = B.text_obj("cb_t", ln, size=0.42, loc=(0, -0.15, (len(lines) - 1) * 0.27 - i * 0.54), rot=(r(90), 0, 0), color="white",
+                       extrude=0.0, parent=R, font="PatrickHand-Regular.ttf", emit=0.4)
+        B.pop_in(o, f, dur=6, overshoot=1.08)
     return R
 
 

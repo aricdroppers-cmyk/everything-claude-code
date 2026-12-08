@@ -399,27 +399,58 @@ def s10():
 
 
 def s11():
-    """'Nobody knows why it happens. The scientists have one theory: the town hates us.'"""
+    """'Nobody knows why it happens. The scientists have one theory: the town hates us.' — a busy little lab; the theory
+    is chalked up word by word; a tiny coin spins on the desk (the answer, hiding in plain sight)."""
     f0, f1 = K.shot_range("why", "why")
     B.sky_world(top="#2C7BEA", horizon="#B9E2FF", bottom="#DDF1FF", strength=1.0, light=0.5)
-    B.rbox("labfl", (20, 20, 0.2), (0, 0, -0.2), "#D9D9E0", bevel=0, origin="bottom")
-    B.rbox("labwall", (20, 0.3, 6), (0, 3.5, 0), "#BFE3E0", bevel=0, origin="bottom")
-    S.chalkboard((0, 3.3, 2.6), "THEORY:\nthe town\nhates us  :(")
+    B.rbox("labfl", (20, 20, 0.2), (0, 0, -0.2), "#D9D9E0", bevel=0, origin="bottom", material=B.tex_mat("pavers", "#D9D9E0"))
+    B.rbox("labwall", (20, 0.3, 6), (0, 3.5, 0), "#BFE3E0", bevel=0, origin="bottom", material=B.tex_mat("plaster", "#BFE3E0"))
+    fth, ftw, fha = T.fw("why", "theory"), T.fw("why", "town"), T.fw("why", "hates")
+    S.chalkboard((0, 3.3, 2.6), "THEORY:\nthe town\nhates us  :(", lines_at=[fth - 2, ftw - 2, fha])
+    # side whiteboard full of scribbles + a shelf of beakers
+    wb = B.rbox("wb", (2.4, 0.12, 1.6), (-4.2, 3.28, 2.4), "white", bevel=0.03)
+    rng = random.Random(4)
+    for k in range(9):
+        B.rbox("scrib", (rng.uniform(0.4, 1.6), 0.02, 0.06), (-4.2 + rng.uniform(-0.5, 0.5), 3.2, 2.0 + k * 0.1), "#2F6FD6", bevel=0)
+    for k in range(5):
+        B.cyl("beaker", 0.14, 0.4, (3.4 + k * 0.35, 3.15, 1.62), ["#7FE0FF", "#FF6B6B", "#8BE06C", "#FFD447", "#C9B3F2"][k], verts=12,
+              material=B.mat(["#7FE0FF", "#FF6B6B", "#8BE06C", "#FFD447", "#C9B3F2"][k], rough=0.1, emit=0.3))
+    B.rbox("shelf", (2.2, 0.4, 0.08), (4.1, 3.2, 1.58), "wood", bevel=0.02)
+    # lab desk with a spinning coin
+    B.rbox("desk", (2.6, 1.2, 0.08), (2.2, 0.2, 0.95), "wood", bevel=0.03)
+    for dx in (-1.2, 1.2):
+        for dy in (-0.5, 0.5):
+            B.rbox("dleg", (0.08, 0.08, 0.95), (2.2 + dx, 0.2 + dy, 0), "black", bevel=0.01, origin="bottom")
+    coin = B.cyl("tinycoin", 0.16, 0.03, (2.0, 0.0, 1.17), "silver", verts=32, origin="center",
+                 material=B.mat("#D9DEE6", rough=0.2, metal=0.9))
+    for f in range(f0, f1 + 1, 2):
+        B.key(coin, "rotation_euler", f, (r(80), 0, r((f - f0) * 37)), interp="LINEAR")
     sci = []
-    for i, x in enumerate((-1.6, 1.6)):
-        c = B.Char(f"sci{i}", shirt="white", pants="#30333C", hair=["#E3E3E8", "#2B1B12"][i], hair_style=["bald", "bun"][i], loc=(x, 1.0, 0),
-                   rot_z=r(-20 if i == 0 else 20), extra="glasses")
-        c.face_track(f0, f1, [(f0, "suspicious"), (T.fw("why", "hates"), "worried")])
-        for k, f in enumerate(range(T.fw("why", "hates"), f1, 10)):
-            c.pose(f, head=(12 if k % 2 else -4, 0, 0))
+    spec = [(-1.6, 1.0, -20, "#E3E3E8", "bald"), (1.6, 1.0, 20, "#2B1B12", "bun"), (-3.4, 0.4, -35, "#C0602A", "short"), (4.3, 1.4, 30, "#E0B050", "short")]
+    for i, (x, y, rz, hair, hs) in enumerate(spec):
+        c = B.Char(f"sci{i}", shirt="white", pants="#30333C", hair=hair, hair_style=hs, loc=(x, y, 0), rot_z=r(rz), extra="glasses")
+        c.face_track(f0, f1, [(f0, "suspicious" if i % 2 else "determined"), (fha, "worried")])
+        for k, f in enumerate(range(fha, f1, 10)):
+            c.pose(f, head=(12 if (k + i) % 2 else -4, 0, 0))
+        if i >= 2:  # clipboards
+            cb = B.rbox("clip", (0.42, 0.04, 0.55), (0, -0.2, -0.75), "#B9773E", bevel=0.02, parent=c.arm_r)
+            B.rbox("paper", (0.36, 0.02, 0.45), (0, -0.03, 0), "white", bevel=0.0, parent=cb)
+            c.pose(f0, arm_r=(-70, 0, -10))
+            c.pose(fha, arm_r=(-70, 0, -10))
+            c.pose(fha + 8, arm_r=(-30, 0, -10))
         sci.append(c)
-    sci[0].pose(T.fw("why", "theory"), arm_r=(-120, 0, -30))
+    sci[0].pose(f0, arm_r=(0, 0, 0))
+    sci[0].pose(fth - 6, arm_r=(-130, 0, -35))
+    for k, f in enumerate(range(fth - 2, fha + 10, 5)):  # scribbling
+        sci[0].pose(f, arm_r=(-130 + (8 if k % 2 else -8), 0, -35 + (6 if k % 2 else -6)))
+    sci[0].pose(fha + 14, arm_r=(-20, 0, 0))
     B.point_light((0, -3, 4.5), energy=700, color=(1, 0.97, 0.92), radius=2, kind="AREA").rotation_euler = (r(45), 0, 0)
     c, t = cam(28)
     B.cam_move(c, t, [
-        (f0, (0.5, -5.5, 2.2), (0, 2.5, 2.3), 26),
-        (T.fw("why", "town") - 4, (0.2, -3.6, 2.5), (0, 3.3, 2.5), 30),
-        (f1, (0.1, -2.8, 2.6), (0, 3.3, 2.5), 32),
+        (f0, (2.6, -3.9, 2.1), (1.4, 0.8, 1.35), 30),
+        (fth - 8, (1.4, -5.6, 2.3), (0, 2.5, 2.2), 26),
+        (ftw - 4, (0.2, -3.8, 2.5), (0, 3.3, 2.5), 30),
+        (f1, (0.1, -2.9, 2.6), (0, 3.3, 2.5), 32),
     ])
     B.handheld(c, 0.015, 18)
     return f0, f1
@@ -731,7 +762,8 @@ def s22():
     fk = T.fw("edge", "know")
     c, t = cam(24)
     B.cam_move(c, t, [
-        (f0, P((37.5, 3.0, 1.8)), P((41, 1.5, 1.6)), 26),
+        (f0, P((43.6, 3.0, 2.0)), P((40.4, 1.9, 1.75)), 30),
+        (fk - 14, P((41.6, 4.8, 2.5)), P((41.2, 1.8, 1.6)), 26),
         (fk - 4, P((39.0, 2.8, 2.8)), P((43, 1.5, 0.5)), 24),
         (fk + 10, P((50.0, 2.5, 2.0)), P((10, 2, -40)), 20),
         (f1, P((51.0, 2.5, 2.0)), P((8, 2, -42)), 20),

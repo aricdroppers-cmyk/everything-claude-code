@@ -1,63 +1,63 @@
 hook         pick hook_t0.wav      score 0.00 wer 0.00 pv 5.5 f0 190 dur 4.22 | In this town, every time you tell a lie, your house grows one floor.
-              alt hook_t1.wav      score 0.00 wer 0.00 pv 5.8 dur 3.72
               alt hook_t2.wav      score 0.00 wer 0.00 pv 4.8 dur 3.33
+              alt hook_t1.wav      score 0.74 wer 0.00 pv 5.8 dur 3.72
 guy          pick guy_t0.wav       score 0.00 wer 0.00 pv 5.2 f0 198 dur 2.79 | See that guy? He told his wife he loved her cooking.
-              alt guy_t2.wav       score 0.00 wer 0.00 pv 5.7 dur 3.18
+              alt guy_t2.wav       score 0.11 wer 0.00 pv 5.7 dur 3.18
               alt guy_t1.wav       score 0.41 wer 0.00 pv 3.8 dur 2.44
-guy2         pick guy2_t1.wav      score 0.00 wer 0.00 pv 6.5 f0 294 dur 3.24 | Now he lives on floor 312.
-              alt guy2_t2.wav      score 0.00 wer 0.00 pv 6.4 dur 2.46
-              alt guy2_t0.wav      score 0.42 wer 0.00 pv 3.8 dur 2.91
+guy2         pick guy2_t2.wav      score 0.00 wer 0.00 pv 6.4 f0 245 dur 2.46 | Now he lives on floor 312!
+              alt guy2_t1.wav      score 0.82 wer 0.00 pv 6.5 dur 3.24
+              alt guy2_t0.wav      score 2.02 wer 0.00 pv 3.8 dur 2.91
 max          pick max_t0.wav       score 0.00 wer 0.00 pv 4.7 f0 212 dur 3.09 | My name is Max, and I have never told a single lie.
               alt max_t1.wav       score 0.00 wer 0.00 pv 5.4 dur 2.77
               alt max_t2.wav       score 0.00 wer 0.00 pv 5.3 dur 3.07
 max2         pick max2_t3.wav      score 0.22 wer 0.00 pv 4.1 f0 220 dur 2.34 | One floor.  Best view of everybody's feet.
-              alt max2_t0.wav      score 1.43 wer 0.14 pv 4.8 dur 2.02
-              alt max2_t1.wav      score 1.43 wer 0.14 pv 5.3 dur 2.47
-              alt max2_t2.wav      score 1.43 wer 0.14 pv 4.8 dur 2.77
               alt max2_t4.wav      score 1.43 wer 0.14 pv 5.3 dur 2.38
-rules        pick rules_t2.wav     score 0.47 wer 0.00 pv 5.4 f0 174 dur 1.97 | Here's how it works.  Honest people live on the ground.
-              alt rules_t1.wav     score 0.52 wer 0.00 pv 3.6 dur 3.01
-              alt rules_t0.wav     score 2.18 wer 0.20 pv 6.1 dur 2.09
+              alt max2_t1.wav      score 1.82 wer 0.14 pv 5.3 dur 2.47
+              alt max2_t0.wav      score 2.24 wer 0.14 pv 4.8 dur 2.02
+              alt max2_t2.wav      score 3.14 wer 0.14 pv 4.8 dur 2.77
+rules        pick rules_t1.wav     score 0.56 wer 0.00 pv 3.6 f0 188 dur 3.01 | Here's how it works.  Honest people live on the ground.
+              alt rules_t2.wav     score 1.18 wer 0.00 pv 5.4 dur 1.97
+              alt rules_t0.wav     score 3.19 wer 0.20 pv 6.1 dur 2.09
 sales        pick sales_t2.wav     score 0.00 wer 0.00 pv 6.1 f0 230 dur 1.49 | Salesmen live in the clouds.
               alt sales_t0.wav     score 2.00 wer 0.20 pv 4.9 dur 1.51
               alt sales_t1.wav     score 2.38 wer 0.20 pv 6.7 dur 2.33
-lawyer       pick lawyer_t2.wav    score 0.07 wer 0.00 pv 6.2 f0 165 dur 1.70 | Lawyers need oxygen masks.
-              alt lawyer_t0.wav    score 0.24 wer 0.00 pv 5.1 dur 1.79
+lawyer       pick lawyer_t0.wav    score 0.24 wer 0.00 pv 5.1 f0 235 dur 1.79 | Lawyers need oxygen masks.
               alt lawyer_t1.wav    score 0.66 wer 0.00 pv 5.0 dur 2.04
+              alt lawyer_t2.wav    score 1.25 wer 0.00 pv 6.2 dur 1.70
 mayor        pick mayor_t0.wav     score 1.25 wer 0.12 pv 6.7 f0 209 dur 2.14 | and the mayor, he takes a rocket home.
               alt mayor_t1.wav     score 1.25 wer 0.12 pv 5.7 dur 2.13
-              alt mayor_t2.wav     score 3.75 wer 0.38 pv 6.3 dur 2.30
-grandma      pick grandma_t2.wav   score 0.00 wer 0.00 pv 5.0 f0 159 dur 2.38 | My grandma only lies once a year on her birthday.
-              alt grandma_t0.wav   score 0.10 wer 0.00 pv 4.3 dur 2.87
-              alt grandma_t1.wav   score 1.00 wer 0.10 pv 4.9 dur 3.27
+              alt mayor_t2.wav     score 3.86 wer 0.38 pv 6.3 dur 2.30
+grandma      pick grandma_t0.wav   score 0.10 wer 0.00 pv 4.3 f0 237 dur 2.87 | My grandma only lies once a year on her birthday.
+              alt grandma_t1.wav   score 1.25 wer 0.10 pv 4.9 dur 3.27
+              alt grandma_t2.wav   score 1.52 wer 0.00 pv 5.0 dur 2.38
 grandma2     pick grandma2_t0.wav  score 0.00 wer 0.00 pv 6.8 f0 262 dur 2.72 | She says she's 29, 62 floors.
               alt grandma2_t1.wav  score 0.00 wer 0.00 pv 7.1 dur 2.46
               alt grandma2_t2.wav  score 0.00 wer 0.00 pv 5.6 dur 2.10
 dog          pick dog_t0.wav       score 1.00 wer 0.10 pv 6.7 f0 218 dur 3.92 | And my dog, Pancake, has a doghouse with seven floors.
               alt dog_t1.wav       score 1.00 wer 0.10 pv 5.7 dur 3.86
 dog2         pick dog2_t0.wav      score 0.00 wer 0.00 pv 5.5 f0 242 dur 1.31 | Nobody knows what he lied about.
-              alt dog2_t1.wav      score 0.00 wer 0.00 pv 6.7 dur 1.42
-myst         pick myst_t1.wav      score 0.00 wer 0.00 pv 5.1 f0 159 dur 2.82 | But three weeks ago, a tower appeared in the middle of town.
-              alt myst_t0.wav      score 0.01 wer 0.00 pv 4.5 dur 2.96
+              alt dog2_t1.wav      score 3.62 wer 0.00 pv 6.7 dur 1.42
+myst         pick myst_t0.wav      score 0.01 wer 0.00 pv 4.5 f0 210 dur 2.96 | But three weeks ago, a tower appeared in the middle of town.
+              alt myst_t1.wav      score 1.53 wer 0.00 pv 5.1 dur 2.82
 myst2        pick myst2_t0.wav     score 0.00 wer 0.00 pv 5.2 f0 240 dur 1.86 | Nobody built it. Nobody lives in it.
-              alt myst2_t1.wav     score 0.00 wer 0.00 pv 4.7 dur 2.34
+              alt myst2_t1.wav     score 2.13 wer 0.00 pv 4.7 dur 2.34
 myst3        pick myst3_t1.wav     score 1.11 wer 0.11 pv 5.2 f0 232 dur 2.91 | And every single night, it grows a hundred floors.
               alt myst3_t2.wav     score 1.11 wer 0.11 pv 4.6 dur 2.64
               alt myst3_t3.wav     score 1.58 wer 0.11 pv 6.2 dur 4.31
               alt myst3_t4.wav     score 2.22 wer 0.22 pv 6.3 dur 2.34
               alt myst3_t0.wav     score 2.53 wer 0.22 pv 6.3 dur 4.10
-lying        pick lying_t1.wav     score 0.03 wer 0.00 pv 6.5 f0 166 dur 2.10 | Somebody is lying a lot.
-              alt lying_t0.wav     score 0.21 wer 0.00 pv 4.2 dur 2.12
+lying        pick lying_t0.wav     score 0.21 wer 0.00 pv 4.2 f0 218 dur 2.12 | Somebody is lying a lot.
+              alt lying_t1.wav     score 1.18 wer 0.00 pv 6.5 dur 2.10
 cloud        pick cloud_t1.wav     score 0.00 wer 0.00 pv 5.3 f0 266 dur 2.65 | Last night, it poked a hole in a cloud.
               alt cloud_t0.wav     score 0.10 wer 0.00 pv 4.4 dur 1.93
-moon         pick moon_t1.wav      score 0.00 wer 0.00 pv 7.1 f0 179 dur 2.12 | Tonight, it's going to hit the moon!
-              alt moon_t0.wav      score 0.06 wer 0.00 pv 4.4 dur 1.53
+moon         pick moon_t0.wav      score 0.17 wer 0.00 pv 4.4 f0 187 dur 1.53 | Tonight, it's going to hit the moon.
+              alt moon_t1.wav      score 0.50 wer 0.00 pv 7.1 dur 2.12
 announce     pick announce_t1.wav  score 0.19 wer 0.00 pv 4.2 f0 214 dur 1.71 | So, the mayor made an announcement.
               alt announce_t0.wav  score 1.42 wer 0.00 pv 2.1 dur 1.50
 mayor_line   pick mayor_line_t0.wav score 0.00 wer 0.00 pv 5.5 f0 181 dur 4.82 | Everybody line up and say, it's not my tower.  If your house grows, you're the liar.
               alt mayor_line_t1.wav score 0.50 wer 0.00 pv 5.8 dur 7.27
 lined        pick lined_t0.wav     score 0.07 wer 0.00 pv 4.4 f0 237 dur 1.66 | So the whole town lined up.
-              alt lined_t1.wav     score 1.09 wer 0.00 pv 3.9 dur 1.12
+              alt lined_t1.wav     score 1.76 wer 0.00 pv 3.9 dur 1.12
 c1           pick c1_t1.wav        score 0.00 wer 0.00 pv 2.7 f0 218 dur 1.05 | Not my tower.
               alt c1_t0.wav        score 3.33 wer 0.33 pv 6.0 dur 1.09
 c2           pick c2_t0.wav        score 0.00 wer 0.00 pv 1.8 f0 124 dur 1.05 | Not my tower.
@@ -65,7 +65,7 @@ c2           pick c2_t0.wav        score 0.00 wer 0.00 pv 1.8 f0 124 dur 1.05 | 
 c3           pick c3_t1.wav        score 0.00 wer 0.00 pv 3.1 f0 165 dur 0.87 | Not my tower.
               alt c3_t0.wav        score 0.06 wer 0.00 pv 2.9 dur 1.27
 nothing      pick nothing_t1.wav   score 1.41 wer 0.00 pv 6.1 f0 195 dur 1.37 | nothing. Grandma?
-              alt nothing_t0.wav   score 1.47 wer 0.00 pv 5.5 dur 1.41
+              alt nothing_t0.wav   score 1.86 wer 0.00 pv 5.5 dur 1.41
 gma          pick gma_t1.wav       score 0.00 wer 0.00 pv 3.4 f0 195 dur 1.57 | Not my tower, sweetie.
               alt gma_t0.wav       score 0.03 wer 0.00 pv 1.7 dur 1.68
 nothing2     pick nothing2_t1.wav  score 1.73 wer 0.00 pv 5.2 f0 222 dur 1.60 | Nothing.  Pancake.
@@ -73,53 +73,59 @@ nothing2     pick nothing2_t1.wav  score 1.73 wer 0.00 pv 5.2 f0 222 dur 1.60 | 
 woof         pick woof_t0.wav      score 0.00 wer 0.00 pv 1.3 f0 141 dur 0.34 | Woof.
               alt woof_t1.wav      score 0.00 wer 0.00 pv 9.2 dur 0.35
 nothing3     pick nothing3_t1.wav  score 0.71 wer 0.00 pv 5.9 f0 212 dur 1.56 | Nothing.  Me?  Nothing.
-              alt nothing3_t0.wav  score 1.27 wer 0.00 pv 4.6 dur 1.93
+              alt nothing3_t0.wav  score 2.51 wer 0.00 pv 4.6 dur 1.93
 then         pick then_t1.wav      score 2.32 wer 0.20 pv 4.0 f0 212 dur 1.88 | And then the mayor said...
-              alt then_t0.wav      score 4.40 wer 0.40 pv 7.6 dur 2.35
-              alt then_t2.wav      score 4.87 wer 0.40 pv 8.9 dur 2.51
+              alt then_t0.wav      score 4.99 wer 0.40 pv 7.6 dur 2.35
+              alt then_t2.wav      score 6.94 wer 0.40 pv 8.9 dur 2.51
 mayor_lie    pick mayor_lie_t1.wav score 0.00 wer 0.00 pv 3.4 f0 139 dur 1.99 | I'm doing this for you, the people.
               alt mayor_lie_t0.wav score 1.43 wer 0.14 pv 3.9 dur 1.85
 grew         pick grew_t0.wav      score 0.32 wer 0.00 pv 4.0 f0 214 dur 1.54 | His tower grew a floor.
               alt grew_t1.wav      score 2.00 wer 0.20 pv 6.0 dur 1.32
 truth        pick truth_t0.wav     score 0.00 wer 0.00 pv 4.8 f0 235 dur 2.43 | Everybody was telling the truth, so whose tower was it?
-              alt truth_t1.wav     score 0.00 wer 0.00 pv 7.3 dur 3.12
+              alt truth_t1.wav     score 0.74 wer 0.00 pv 7.3 dur 3.12
 climb        pick climb_t0.wav     score 0.00 wer 0.00 pv 4.9 f0 232 dur 3.50 | There was only one way to find out.  I grabbed pancake and we started climbing.
               alt climb_t1.wav     score 0.00 wer 0.00 pv 6.3 dur 3.54
 floors       pick floors_t1.wav    score 0.00 wer 0.00 pv 5.1 f0 197 dur 1.95 | Every floor had a lie inside.
               alt floors_t0.wav    score 5.00 wer 0.50 pv 4.8 dur 1.57
-f10          pick f10_t3.wav       score 0.00 wer 0.00 pv 5.3 f0 154 dur 1.79 | Floor 10, I read the terms and conditions.
-              alt f10_t2.wav       score 1.43 wer 0.14 pv 4.9 dur 2.05
-              alt f10_t1.wav       score 1.47 wer 0.14 pv 5.3 dur 2.95
+f10          pick f10_t1.wav       score 1.47 wer 0.14 pv 5.3 f0 261 dur 2.95 | Floor 10.  I read the turns and conditions.
+              alt f10_t2.wav       score 1.65 wer 0.14 pv 4.9 dur 2.05
+              alt f10_t3.wav       score 1.77 wer 0.00 pv 5.3 dur 1.79
               alt f10_t4.wav       score 1.81 wer 0.14 pv 3.9 dur 2.30
-              alt f10_t0.wav       score 2.86 wer 0.29 pv 4.8 dur 2.18
+              alt f10_t0.wav       score 3.80 wer 0.29 pv 4.8 dur 2.18
 f500         pick f500_t0.wav      score 0.00 wer 0.00 pv 4.5 f0 211 dur 2.58 | Floor 500, I'm five minutes away!
-              alt f500_t1.wav      score 1.43 wer 0.14 pv 5.0 dur 2.57
+              alt f500_t1.wav      score 1.58 wer 0.14 pv 5.0 dur 2.57
 f4000        pick f4000_t0.wav     score 0.00 wer 0.00 pv 5.3 f0 212 dur 1.69 | Floor 4000.  I'll start on Monday.
               alt f4000_t2.wav     score 0.00 wer 0.00 pv 6.7 dur 2.23
-              alt f4000_t3.wav     score 0.01 wer 0.00 pv 6.7 dur 2.93
-              alt f4000_t1.wav     score 1.43 wer 0.14 pv 6.2 dur 2.55
+              alt f4000_t3.wav     score 0.82 wer 0.00 pv 6.7 dur 2.93
               alt f4000_t4.wav     score 1.43 wer 0.14 pv 5.2 dur 1.86
-notours      pick notours_t0.wav   score 0.13 wer 0.00 pv 4.3 f0 162 dur 1.87 | None of these lies came from our town.
-              alt notours_t1.wav   score 0.25 wer 0.00 pv 4.9 dur 1.65
+              alt f4000_t1.wav     score 1.50 wer 0.14 pv 6.2 dur 2.55
+notours      pick notours_t1.wav   score 0.36 wer 0.00 pv 4.9 f0 187 dur 1.65 | None of these lies came from our town.
+              alt notours_t0.wav   score 1.47 wer 0.00 pv 4.3 dur 1.87
 top          pick top_t0.wav       score 0.44 wer 0.00 pv 3.8 f0 256 dur 4.50 | Nine days later, we reached the top.  The moon was so close, Pancake licked it!
               alt top_t1.wav       score 0.67 wer 0.07 pv 5.1 dur 4.21
 room         pick room_t0.wav      score 0.67 wer 0.07 pv 4.7 f0 240 dur 3.67 | And in the very last room, there was a bed, a phone, and a sticky note.
               alt room_t1.wav      score 0.67 wer 0.07 pv 5.5 dur 4.48
-note         pick note_t0.wav      score 0.00 wer 0.00 pv 6.0 f0 158 dur 2.83 | It said, just one more video, then I'll sleep.
-              alt note_t1.wav      score 0.00 wer 0.00 pv 5.7 dur 2.57
-understood   pick understood_t1.wav score 0.00 wer 0.00 pv 6.2 f0 128 dur 1.06 | That's when I understood.
-              alt understood_t0.wav score 0.22 wer 0.00 pv 4.1 dur 1.29
+note         pick note_t5.wav      score 0.00 wer 0.00 pv 5.5 f0 214 dur 2.53 | It said, just one more video, then I'll sleep.
+              alt note_t6.wav      score 0.50 wer 0.00 pv 3.7 dur 2.08
+              alt note_t1.wav      score 0.81 wer 0.00 pv 5.7 dur 2.57
+              alt note_t7.wav      score 1.27 wer 0.00 pv 6.3 dur 2.60
+              alt note_t0.wav      score 1.59 wer 0.00 pv 6.0 dur 2.83
+understood   pick understood_t5.wav score 0.31 wer 0.00 pv 4.6 f0 183 dur 1.19 | That's when I understood.
+              alt understood_t6.wav score 0.78 wer 0.00 pv 3.9 dur 1.08
+              alt understood_t1.wav score 3.39 wer 0.00 pv 6.2 dur 1.06
+              alt understood_t0.wav score 3.46 wer 0.00 pv 4.1 dur 1.29
+              alt understood_t7.wav score 4.95 wer 0.25 pv 6.4 dur 2.45
 every        pick every_t1.wav     score 0.00 wer 0.00 pv 6.4 f0 216 dur 3.70 | Every night, someone says just one more video and then watches a hundred more!
-              alt every_t0.wav     score 0.01 wer 0.00 pv 4.5 dur 3.17
+              alt every_t0.wav     score 1.84 wer 0.00 pv 4.5 dur 3.17
 hundred      pick hundred_t0.wav   score 0.00 wer 0.00 pv 5.5 f0 251 dur 2.56 | That's a hundred lies, every single night.
-              alt hundred_t1.wav   score 0.78 wer 0.00 pv 5.2 dur 3.72
-someone      pick someone_t0.wav   score 0.00 wer 0.00 pv 5.3 f0 182 dur 1.63 | someone who isn't from our town.
-              alt someone_t1.wav   score 0.00 wer 0.00 pv 5.5 dur 1.53
-watching     pick watching_t0.wav  score 0.00 wer 0.00 pv 5.4 f0 185 dur 1.51 | Someone who's watching right now.
-              alt watching_t1.wav  score 0.00 wer 0.00 pv 5.7 dur 1.73
+              alt hundred_t1.wav   score 1.86 wer 0.00 pv 5.2 dur 3.72
+someone      pick someone_t0.wav   score 0.32 wer 0.00 pv 5.3 f0 182 dur 1.63 | someone who isn't from our town.
+              alt someone_t1.wav   score 3.62 wer 0.00 pv 5.5 dur 1.53
+watching     pick watching_t0.wav  score 0.18 wer 0.00 pv 5.4 f0 185 dur 1.51 | Someone who's watching right now.
+              alt watching_t1.wav  score 0.88 wer 0.00 pv 5.7 dur 1.73
 believe      pick believe_t0.wav   score 0.00 wer 0.00 pv 4.9 f0 230 dur 3.88 | Don't believe me?  Go back to the very first shot.  Look behind the houses.
               alt believe_t1.wav   score 0.00 wer 0.00 pv 6.3 dur 3.73
-grewplay     pick grewplay_t0.wav  score 1.43 wer 0.14 pv 6.4 f0 175 dur 2.38 | It grew the second you press play.
+grewplay     pick grewplay_t0.wav  score 2.10 wer 0.14 pv 6.4 f0 175 dur 2.38 | It grew the second you press play.
               alt grewplay_t1.wav  score 2.86 wer 0.29 pv 5.8 dur 2.13
-again        pick again_t0.wav     score 0.00 wer 0.00 pv 6.3 f0 185 dur 2.75 | So go ahead, watch it again.  Just one more time.
+again        pick again_t0.wav     score 0.18 wer 0.00 pv 6.3 f0 185 dur 2.75 | So go ahead, watch it again.  Just one more time.
               alt again_t1.wav     score 0.19 wer 0.00 pv 5.1 dur 2.09

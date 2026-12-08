@@ -7,3 +7,4 @@ __pycache__/
 *.blend
 *.blend1
 stories/*/final*.mp4
+stories/*/frames_v1/

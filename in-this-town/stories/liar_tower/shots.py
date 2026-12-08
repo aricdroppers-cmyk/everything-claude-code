@@ -55,7 +55,7 @@ def mystery_jolt(tower, f, floors_up=1, dur=10):
     B.key(R, "location", f + int(dur * 0.45), (R.location.x, R.location.y, z1 + S.H * 0.35 * floors_up))
     B.key(R, "location", f + dur, (R.location.x, R.location.y, z1))
     B.key(R, "scale", f - 1, (1, 1, 1))
-    B.key(R, "scale", f + int(dur * 0.3), (0.97, 0.97, 1.02))
+    B.key(R, "scale", f + int(dur * 0.3), (0.94, 0.94, 1.04))
     B.key(R, "scale", f + dur, (1, 1, 1))
     R.location.z = z1
 
@@ -72,7 +72,7 @@ def s01():
     f0, f1 = shot_range("hook", "hook")
     town = S.build_town(gus_floors=1)
     bury(town.myst, 6)
-    mystery_jolt(town.myst, f0 + 14)
+    mystery_jolt(town.myst, f0 + 14, floors_up=3, dur=14)
     gus = S.gus_char((-7.6, 5.2, 0.16), rot_z=r(70))
     dor = S.doris_char((-5.9, 4.9, 0.16), rot_z=r(-65))
     # Doris shows off hair (turns head side to side), happy

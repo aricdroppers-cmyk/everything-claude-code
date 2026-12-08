@@ -61,7 +61,7 @@ def sfx(tm):
     c.append(("laugh", tm.w("grandma", "laughs", which=1), 0.6))
     c.append(("sparkle", tm.w("grandma", "power", which=1), 0.4))
     c.append(("pop", tm.w("fish", "noodle", which=1), 0.35))
-    c.append(("heartbeat", tm.s("fish2"), 0.5))
+    c.append(("ting", tm.w("fish2", "judging", which=1), 0.35))
     c.append(("alarm", tm.s("morning") + 0.2, 0.4))
     c.append(("crickets", tm.w("jokes", "nothing", which=1), 0.5))
     c.append(("crickets", tm.w("jokes", "nothing", nth=1, which=1), 0.5))

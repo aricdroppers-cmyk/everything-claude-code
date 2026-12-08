@@ -10,7 +10,7 @@ LINES = [
     ("night", "N", "At night, everybody goes to sleep. So it gets dark. Obviously.", 0.3, 1.0),
     ("grandma", "N", "My grandma laughs at everything. She's basically a power plant.", 0.3, 1.1),
     ("fish", "N", "And my goldfish Noodle has never laughed. Not once.", 0.12, 1.0),
-    ("fish2", "N", "I think he knows something.", 0.4, 0.95),
+    ("fish2", "N", "He just stares at me. Judging.", 0.4, 0.95),
     ("morning", "N", "But one morning, the sun didn't come up.", 0.2, 0.9),
     ("jokes", "N", "People told jokes. Nothing. The comedians did their best stuff. Nothing.", 0.15, 1.0),
     ("gma2", "N", "Grandma laughed so hard she pulled a muscle. Still nothing.", 0.3, 1.05),
