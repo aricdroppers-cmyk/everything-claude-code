@@ -8,3 +8,4 @@ __pycache__/
 *.blend1
 stories/*/final*.mp4
 stories/*/frames_v1/
+stories/*/frames_stale/

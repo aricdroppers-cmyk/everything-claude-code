@@ -1599,22 +1599,68 @@ def skyline(name, center=(0, 0), r0=90, r1=170, n=90, seed=0, night=False, arc=(
 
 
 
+_HG_PROTOS = {}
+
+
+def _hg_protos(night, floors, rng):
+    """Template meshes for house_grid: ~30 houses + 6 trees, built once per (night, floors) and shared by every
+    placement (linked duplicates). Built at the origin, facing -Y (windows/door on the -Y side)."""
+    key = (night, tuple(floors))
+    if key in _HG_PROTOS:
+        return _HG_PROTOS[key]
+    wmat = mat("#FFE9A8" if night else "#9CCBEA", rough=0.1, emit=1.3 if night else 0.0)
+    W0, D0 = 5.25, 4.7
+    houses, trees = [], []
+
+    def keep(o):
+        me = o.data
+        me.use_fake_user = True
+        bpy.data.objects.remove(o, do_unlink=True)
+        return me
+
+    for i in range(30):
+        fl = floors[0] + i % (floors[1] - floors[0] + 1)
+        h = 2.6 * fl
+        wall = WALLS[(i * 5 + rng.randrange(3)) % len(WALLS)]
+        parts = [rbox("hgp_h", (W0, D0, h), (0, 0, 0), wall, bevel=0.0, origin="bottom",
+                      material=tex_mat("plaster", wall, rough=0.7))]
+        rf = wedge_roof("hgp_r", W0, D0, 1.5, (0, 0, h), ROOFS[(i * 7 + rng.randrange(2)) % len(ROOFS)])
+        for md in list(rf.modifiers):
+            if md.type == "BEVEL":
+                rf.modifiers.remove(md)
+        parts.append(rf)
+        for k in range(fl):
+            for wx in (-W0 * 0.25, W0 * 0.25):
+                parts.append(rbox("hgp_w", (0.9, 0.08, 1.0), (wx, -(D0 / 2 + 0.02), 1.2 + k * 2.6), "glass", bevel=0, material=wmat))
+        parts.append(rbox("hgp_d", (0.9, 0.08, 1.7), (0, -(D0 / 2 + 0.02), 0), ["yellow", "red", "blue", "white"][i % 4],
+                          bevel=0, origin="bottom"))
+        houses.append(keep(join_apply(parts, "hgp_house")))
+    for i in range(6):
+        parts = [cyl("hgp_t", 0.3, 1.5, (0, 0, 0), "trunk", verts=6, bevel=0),
+                 sphere("hgp_l", 1.25, (0, 0, 2.3), "leaf" if i % 2 else "leaf2", subdiv=1)]
+        trees.append(keep(join_apply(parts, "hgp_tree")))
+    _HG_PROTOS[key] = (houses, trees, W0, D0)
+    return _HG_PROTOS[key]
+
+
 def house_grid(name, x0, x1, y0, y1, dx=7.5, dy=14.0, avoid=(), seed=0, night=False, floors=(1, 3), z=0.0, roads=True,
                tree_ratio=0.18, max_n=600, inside=None, pad=3.5):
     """Dense background neighbourhood: rows of simple houses (facing alternate streets) + streets.
-    Each house/tree is one object tagged ['bg'] so shots can hide any that block the camera (see cull_extras).
+    Houses/trees are linked duplicates of a few template meshes (fast to build, light on memory); each is one object
+    tagged ['bg'] so shots can hide any that block the camera (see cull_extras).
     avoid: list of (xmin, xmax, ymin, ymax) rectangles to keep empty; inside: optional (cx, cy, R) disc."""
     rng = random.Random(seed)
-    out, road_parts = [], []
+    houses, trees, W0, D0 = _hg_protos(night, floors, random.Random(1234))
+    out, quads = [], []
     n = 0
-    wmat = mat("#FFE9A8" if night else "#9CCBEA", rough=0.1, emit=1.3 if night else 0.0)
-
     def blocked(x, y, pad=pad):
         if inside is not None and math.hypot(x - inside[0], y - inside[1]) > inside[2]:
             return True
         return any(a - pad < x < b + pad and c - pad < y < d + pad for a, b, c, d in avoid)
 
-    def tag(o):
+    def place(me, nm, loc, rot, scl):
+        o = link(bpy.data.objects.new(nm, me))
+        o.location, o.rotation_euler, o.scale = loc, rot, scl
         o["bg"] = 1
         out.append(o)
 
@@ -1627,7 +1673,7 @@ def house_grid(name, x0, x1, y0, y1, dx=7.5, dy=14.0, avoid=(), seed=0, night=Fa
             x = x0
             while x < x1:
                 if not blocked(x + 5, ry, pad=4):
-                    road_parts.append(rbox(name + "rd", (10.2, 5.0, 0.05), (x + 5, ry, z), "road", bevel=0, origin="bottom"))
+                    quads.append((x + 5, ry))
                 x += 10
         x = x0 + (rng.uniform(0, dx) if row % 2 else 0)
         while x <= x1 and n < max_n:
@@ -1637,34 +1683,24 @@ def house_grid(name, x0, x1, y0, y1, dx=7.5, dy=14.0, avoid=(), seed=0, night=Fa
                 continue
             if rng.random() < tree_ratio:
                 s_ = rng.uniform(1.0, 1.6)
-                parts = [cyl(name + "t", 0.3 * s_, 1.5 * s_, (jx, jy, z), "trunk", verts=6, bevel=0),
-                         sphere(name + "l", 1.25 * s_, (jx, jy, z + 2.3 * s_), "leaf" if rng.random() < 0.5 else "leaf2", subdiv=1)]
-                tag(join_apply(parts, name + "_tree"))
+                place(rng.choice(trees), name + "_tree", (jx, jy, z), (0, 0, rng.uniform(0, 6.28)), (s_, s_, s_))
                 continue
-            fl = rng.randint(*floors)
-            w, d, h = rng.uniform(4.5, 6.0), rng.uniform(4.2, 5.2), 2.6 * fl
-            wall = rng.choice(WALLS)
-            parts = [rbox(name + "h", (w, d, h), (jx, jy, z), wall, bevel=0.0, origin="bottom", rot=(0, 0, face),
-                          material=tex_mat("plaster", wall, rough=0.7))]
-            rf = wedge_roof(name + "r", w, d, 1.5, (jx, jy, z + h), rng.choice(ROOFS))
-            rf.rotation_euler = (0, 0, face)
-            for md in list(rf.modifiers):
-                if md.type == "BEVEL":
-                    rf.modifiers.remove(md)
-            parts.append(rf)
-            sgn = -1 if row % 2 == 0 else 1
-            for k in range(fl):
-                for wx in (-w * 0.25, w * 0.25):
-                    parts.append(rbox(name + "w", (0.9, 0.08, 1.0), (jx + wx, jy + sgn * (d / 2 + 0.02), z + 1.2 + k * 2.6), "glass",
-                                      bevel=0, material=wmat))
-            parts.append(rbox(name + "d", (0.9, 0.08, 1.7), (jx, jy + sgn * (d / 2 + 0.02), z), rng.choice(["yellow", "red", "blue", "white"]),
-                              bevel=0, origin="bottom"))
-            tag(join_apply(parts, name + "_house"))
+            w, d = rng.uniform(4.5, 6.0), rng.uniform(4.2, 5.2)
+            place(rng.choice(houses), name + "_house", (jx, jy, z), (0, 0, face), (w / W0, d / D0, 1.0))
             n += 1
         y += dy / 2
         row += 1
-    if road_parts:
-        out.append(join_apply(road_parts, name + "_roads"))
+    if quads:
+        me = bpy.data.meshes.new(name + "_roads")
+        vs, fs = [], []
+        for cx, cy in quads:
+            i = len(vs)
+            vs += [(cx - 5.1, cy - 2.5, z + 0.05), (cx + 5.1, cy - 2.5, z + 0.05), (cx + 5.1, cy + 2.5, z + 0.05), (cx - 5.1, cy + 2.5, z + 0.05)]
+            fs.append((i, i + 1, i + 2, i + 3))
+        me.from_pydata(vs, [], fs)
+        me.materials.append(mat("road"))
+        o = link(bpy.data.objects.new(name + "_roads", me))
+        out.append(o)
     return out
 
 
@@ -1679,6 +1715,12 @@ def cull_extras(f0, f1, radius=3.4, step=4, verbose=True):
     roots = [o for o in sc.objects if o.get("extra")]
     bgs = [o for o in sc.objects if o.get("bg")]
     hide_r, hide_b = set(), set()
+    bounds = {}
+    for o in bgs:
+        bb = o.bound_box
+        lo = Vector((min(v[0] for v in bb), min(v[1] for v in bb), min(v[2] for v in bb)))
+        hi = Vector((max(v[0] for v in bb), max(v[1] for v in bb), max(v[2] for v in bb)))
+        bounds[o.name] = (lo - Vector((1.0, 1.0, 1.0)), hi + Vector((1.0, 1.0, 1.0)), max(lo.length, hi.length) + 1.8)
     for f in list(range(f0, f1 + 1, step)) + [f1]:
         sc.frame_set(f)
         mw = cam.matrix_world.copy()
@@ -1697,10 +1739,11 @@ def cull_extras(f0, f1, radius=3.4, step=4, verbose=True):
         for o in bgs:
             if o.name in hide_b:
                 continue
-            inv = o.matrix_world.inverted()
-            bb = o.bound_box
-            lo = Vector((min(v[0] for v in bb), min(v[1] for v in bb), min(v[2] for v in bb))) - Vector((1.0, 1.0, 1.0))
-            hi = Vector((max(v[0] for v in bb), max(v[1] for v in bb), max(v[2] for v in bb))) + Vector((1.0, 1.0, 1.0))
+            mwo = o.matrix_world
+            lo, hi, rad = bounds[o.name]
+            if (mwo.translation - c).length > rad * max(o.scale) + 9.0:
+                continue
+            inv = mwo.inverted()
             for q in ray:
                 ql = inv @ q
                 if lo.x < ql.x < hi.x and lo.y < ql.y < hi.y and lo.z < ql.z < hi.z:
