@@ -1006,7 +1006,7 @@ def main():
     f0, f1 = SHOTS[shot]()
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = f0, f1
-    sc.render.use_persistent_data = True
+    sc.render.use_persistent_data = os.environ.get("EE_PERSIST", "1") == "1"
     B.optimize_shadows()
     B.auto_idle(f0, f1)
     B.cull_extras(f0, f1)
