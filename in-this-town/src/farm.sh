@@ -11,6 +11,7 @@ SHOTS="$@"
 export EE_SAMPLES=${EE_SAMPLES:-3} EE_GI=${EE_GI:-AMBIENT_OCCLUSION_ONLY} EE_SUNANGLE=${EE_SUNANGLE:-0.2} EE_SHADOW=${EE_SHADOW:-1} \
        EE_STEPS=${EE_STEPS:-1} EE_RES=${EE_RES:-150} SD N
 [ -n "$EE_NOSHADOW" ] && export EE_NOSHADOW
+export EE_PERSIST=${EE_PERSIST:-0}
 export TH=${THREADS:-2} MINMEM=${MINMEM:-6000} STAGGER=${STAGGER:-40}
 export LP_NUM_THREADS=${LP_NUM_THREADS:-$TH}  # software GL threads per worker (avoid oversubscribing the CPU)
 mkdir -p $SD/frames/logs $SD/frames/done
