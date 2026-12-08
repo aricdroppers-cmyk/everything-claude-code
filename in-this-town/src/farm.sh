@@ -10,6 +10,7 @@ export EE_SAMPLES=${EE_SAMPLES:-3} EE_GI=${EE_GI:-AMBIENT_OCCLUSION_ONLY} EE_SUN
        EE_STEPS=${EE_STEPS:-1} EE_RES=${EE_RES:-150} SD N
 [ -n "$EE_NOSHADOW" ] && export EE_NOSHADOW
 export TH=${THREADS:-2} MINMEM=${MINMEM:-6000}
+export LP_NUM_THREADS=${LP_NUM_THREADS:-$TH}  # software GL threads per worker (avoid oversubscribing the CPU)
 mkdir -p $SD/frames/logs
 job() {
   s=$1; k=$2

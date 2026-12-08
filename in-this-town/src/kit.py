@@ -57,6 +57,7 @@ def run(shots):
     B.cull_extras(f0, f1)
     if os.environ.get("NO_CLEARVIEW") != "1":
         B.clear_view(f0, f1)
+    B.merge_bg()
     os.makedirs(out, exist_ok=True)
     print(f"SHOT {shot} frames {f0}-{f1} ({(f1 - f0 + 1) / 30:.2f}s)")
     if mode in ("preview", "ftest"):

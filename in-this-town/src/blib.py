@@ -1704,6 +1704,68 @@ def house_grid(name, x0, x1, y0, y1, dx=7.5, dy=14.0, avoid=(), seed=0, night=Fa
     return out
 
 
+def merge_bg(verbose=True):
+    """After culling: fold every visible, un-animated background object (['bg']) into one mesh per parent.
+    EEVEE re-syncs each object every frame, so ~1500 house objects cost ~5 s/frame; one merged mesh costs almost nothing."""
+    import numpy as np
+    sc = bpy.context.scene
+    groups = {}
+    for o in sc.objects:
+        if o.get("bg") and o.type == "MESH" and not o.hide_render and not o.animation_data and not o.modifiers:
+            groups.setdefault(o.parent.name if o.parent else "", []).append(o)
+    cache = {}
+    total = 0
+    for pname, objs in groups.items():
+        par = bpy.data.objects[pname] if pname else None
+        pinv = par.matrix_world.inverted() if par else None
+        mats, cos, lvs, lstarts, ltots, mids, smooth = [], [], [], [], [], [], []
+        nv = nl = 0
+        for o in objs:
+            me = o.data
+            if me.name not in cache:
+                co = np.empty(len(me.vertices) * 3, dtype=np.float32); me.vertices.foreach_get("co", co)
+                lv = np.empty(len(me.loops), dtype=np.int32); me.loops.foreach_get("vertex_index", lv)
+                ls = np.empty(len(me.polygons), dtype=np.int32); me.polygons.foreach_get("loop_start", ls)
+                lt = np.empty(len(me.polygons), dtype=np.int32); me.polygons.foreach_get("loop_total", lt)
+                mi = np.empty(len(me.polygons), dtype=np.int32); me.polygons.foreach_get("material_index", mi)
+                sm = np.empty(len(me.polygons), dtype=bool); me.polygons.foreach_get("use_smooth", sm)
+                cache[me.name] = (co.reshape(-1, 3), lv, ls, lt, mi, sm, list(me.materials))
+            co, lv, ls, lt, mi, sm, ms = cache[me.name]
+            M = o.matrix_world if par is None else pinv @ o.matrix_world
+            A = np.array(M, dtype=np.float64)
+            cos.append((co @ A[:3, :3].T + A[:3, 3]).astype(np.float32))
+            lvs.append(lv + nv); lstarts.append(ls + nl); ltots.append(lt)
+            remap = []
+            for m in ms:
+                if m not in mats:
+                    mats.append(m)
+                remap.append(mats.index(m))
+            remap = np.array(remap or [0], dtype=np.int32)
+            mids.append(remap[np.clip(mi, 0, len(remap) - 1)]); smooth.append(sm)
+            nv += len(co); nl += len(lv)
+        name = (pname or "town") + "_bgmerged"
+        me = bpy.data.meshes.new(name)
+        me.vertices.add(nv); me.vertices.foreach_set("co", np.concatenate(cos).ravel())
+        me.loops.add(nl); me.loops.foreach_set("vertex_index", np.concatenate(lvs))
+        np_ = sum(len(x) for x in ltots)
+        me.polygons.add(np_)
+        me.polygons.foreach_set("loop_start", np.concatenate(lstarts)); me.polygons.foreach_set("loop_total", np.concatenate(ltots))
+        me.polygons.foreach_set("material_index", np.concatenate(mids)); me.polygons.foreach_set("use_smooth", np.concatenate(smooth))
+        for m in mats:
+            me.materials.append(m)
+        me.update(); me.validate()
+        mo = link(bpy.data.objects.new(name, me))
+        if par:
+            mo.parent = par
+            mo.matrix_parent_inverse.identity()
+        for o in objs:
+            bpy.data.objects.remove(o, do_unlink=True)
+        total += len(objs)
+    if verbose:
+        print("merge_bg: merged", total, "objects into", len(groups))
+    return total
+
+
 def cull_extras(f0, f1, radius=3.4, step=4, verbose=True):
     """Per shot: hide crowd extras (root['extra']) that come within `radius` of the camera or sit just in front of the
     lens, and background houses/trees (['bg']) whose padded box holds the camera or blocks the first 6 m of the view.
