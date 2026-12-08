@@ -5,7 +5,10 @@ cd "$(dirname "$0")/.."
 SD=$1; N=${2:-3}; shift 2
 SHOTS="$@"
 [ -z "$SHOTS" ] && SHOTS=$(grep -oE "^def s[0-9]+\(" $SD/shots.py | sed 's/def //;s/(//')
-export EE_SAMPLES=${EE_SAMPLES:-6} EE_GI=${EE_GI:-AMBIENT_OCCLUSION_ONLY} EE_NOSHADOW=${EE_NOSHADOW:-1} SD N
+# HQ defaults: real (sharp, clean) sun shadows at 3 samples, rendered at 810x1440
+export EE_SAMPLES=${EE_SAMPLES:-3} EE_GI=${EE_GI:-AMBIENT_OCCLUSION_ONLY} EE_SUNANGLE=${EE_SUNANGLE:-0.2} EE_SHADOW=${EE_SHADOW:-1} \
+       EE_STEPS=${EE_STEPS:-1} EE_RES=${EE_RES:-150} SD N
+[ -n "$EE_NOSHADOW" ] && export EE_NOSHADOW
 export TH=${THREADS:-2} MINMEM=${MINMEM:-6000}
 mkdir -p $SD/frames/logs
 job() {

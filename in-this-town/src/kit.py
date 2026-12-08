@@ -42,7 +42,7 @@ def run(shots):
     argv = sys.argv[sys.argv.index("--") + 1:]
     shot, mode, out = argv[0], argv[1], argv[2]
     B.reset_scene()
-    random.seed(hash(shot) & 0xFFFF)
+    random.seed(B.shash(shot))
     if mode in ("final", "ftest"):
         B.setup_render((540, 960), samples=12)
     else:
@@ -53,6 +53,8 @@ def run(shots):
     sc.frame_start, sc.frame_end = f0, f1
     sc.render.use_persistent_data = True
     B.optimize_shadows()
+    B.auto_idle(f0, f1)
+    B.cull_extras(f0, f1)
     if os.environ.get("NO_CLEARVIEW") != "1":
         B.clear_view(f0, f1)
     os.makedirs(out, exist_ok=True)

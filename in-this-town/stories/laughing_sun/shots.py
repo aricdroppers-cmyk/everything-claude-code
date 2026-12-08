@@ -51,6 +51,10 @@ def crowd(n, cx, cy, spread=4.0, depth=2.5, rot=180, seed=1, f0=None, f1=None):
         if f0 is not None:
             c.idle(f0, f1, amp=1.5)
         out.append(c)
+    if f0 is not None and n >= 6:  # the rest of the town fills in behind the named folks
+        sgn = -1 if rot == 180 else 1
+        spots = B.scatter_spots((cx, cy + sgn * (depth + 4.5) + (-depth if sgn > 0 else 0)), spread * 2.8, 7, n * 4, seed=seed + 50, z=0.2)
+        B.crowd(f"bk{seed}_", f0, f1, spots, face=(cx, cy - sgn * 30), mood="idle", seed=seed + 51)
     return out
 
 

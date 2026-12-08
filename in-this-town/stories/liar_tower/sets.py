@@ -51,7 +51,7 @@ def house_row(y, rot, xs, rng, night, skip=()):
 
 def build_town(night=False, mystery_floors=320, tall_floors=312, gma_floors=62, gus_floors=1, mayor_floors=420,
                dusk=False, detail=1.0, center_props=True, mystery=True, seed=4, bg_floors=(8, 12, 20, 30, 45, 60, 80), dog_house=True,
-               sky=True):
+               sky=True, extra_avoid=()):
     T = Town()
     rng = random.Random(seed)
     T.sun = build_sky(night, dusk) if sky else None
@@ -116,6 +116,21 @@ def build_town(night=False, mystery_floors=320, tall_floors=312, gma_floors=62, 
     if mystery:
         T.myst = B.Tower("myst", (MYST[0], MYST[1], 0), floors=mystery_floors, w=8, d=8, wall="#5B3F98", roof="#2B1C5C", trim="#3A2A78",
                          shutter=None, win_glow=2.2, door_color="#2B1C5C", roof_kind="spire")
+    # --- dense background neighbourhoods out to the horizon + street dressing
+    if detail >= 1.0:
+        av = [(-75, 75, -20, 62), (-14, 14, 60, 95), (-300, 300, -7, 7), (29, 39, -300, 300), (-39, -29, -300, 300), (-48, -32, 44, 60)] + list(extra_avoid)
+        B.house_grid("hgN", -170, 170, 22, 230, avoid=av, seed=seed + 10, night=night or dusk, floors=(1, 3))
+        B.house_grid("hgS", -170, 170, -230, -26, avoid=av, seed=seed + 11, night=night or dusk, floors=(1, 3))
+        B.house_grid("hgE", 80, 170, -18, 20, avoid=av, seed=seed + 12, night=night or dusk, roads=False)
+        B.house_grid("hgW", -170, -80, -18, 20, avoid=av, seed=seed + 13, night=night or dusk, roads=False)
+        for i, x in enumerate((-46, -22, 20, 46)):
+            B.bunting(f"bnt{i}", (x, -5.6, 4.8), (x, 5.6, 4.8), n=14, sag=0.7)
+        for i, (xa, xb) in enumerate(((-22.6, -13.6), (-13.6, -4.4), (6.6, 17.3))):
+            B.string_lights(f"slN{i}", (xa, 8.4, 3.6), (xb, 8.4, 3.6), n=10, sag=0.6, glow=4.0 if (night or dusk) else 2.0)
+        B.bench("bench1", (-6.2, 5.6, 0.16), rot_z=math.pi)
+        B.bench("bench2", (8.0, -5.6, 0.16))
+        for i, x in enumerate((-9.0, 0.0, 12.0)):
+            B.flower_box(f"fbx{i}", (x + 1.2, NORTH_Y - 2.35, 1.05), w=1.0)
     # clouds
     T.clouds = []
     for i in range(16):

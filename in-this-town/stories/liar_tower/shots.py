@@ -455,6 +455,9 @@ def square_crowd(f0, f1, n=10, seed=1, face_mayor=True):
         c = S.townsfolk(f"cr{i}", (x, y, 0.2), rot_z=r(180 + rng.uniform(-15, 15)), seed=100 + i)
         c.idle(f0, f1, amp=1.5)
         crowd.append(c)
+    # the rest of the town packs the square behind them
+    spots = B.scatter_spots((mx + 6, my - 45.5), 30, 9, 70, seed=seed + 7, z=0.2)
+    B.crowd("sqc", f0, f1, spots, face=(mx + 6, my - 29), mood="idle", seed=seed + 3)
     return crowd
 
 
@@ -501,6 +504,11 @@ def lineup(f0, f1, names):
             c = S.townsfolk(nm, (x, LY, 0.2), seed=200 + i)
         c.idle(f0, f1)
         chars[nm] = c
+    # the line keeps going in both directions, with onlookers behind it
+    ext = [(mx - 10 - (k + 1) * 1.6, LY, 0.2) for k in range(10)] + [(mx - 10 + (len(names) + k) * 1.6, LY, 0.2) for k in range(10)]
+    B.crowd("lnx", f0, f1, ext, face=(mx, LY - 30), mood="idle", seed=11, exprs=("neutral", "worried", "suspicious", "neutral"))
+    spots = B.scatter_spots((mx, LY + 7), 36, 6, 45, seed=12, z=0.2)
+    B.crowd("lnb", f0, f1, spots, face=(mx, LY - 10), mood="idle", seed=13, exprs=("suspicious", "neutral", "worried", "smug"))
     return chars, LY
 
 
@@ -989,7 +997,7 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:]
     shot, mode, out = argv[0], argv[1], argv[2]
     B.reset_scene()
-    random.seed(hash(shot) & 0xFFFF)
+    random.seed(B.shash(shot))
     if mode in ("final", "ftest"):
         B.setup_render((540, 960), samples=12)
     else:
@@ -1000,6 +1008,8 @@ def main():
     sc.frame_start, sc.frame_end = f0, f1
     sc.render.use_persistent_data = True
     B.optimize_shadows()
+    B.auto_idle(f0, f1)
+    B.cull_extras(f0, f1)
     os.makedirs(out, exist_ok=True)
     print(f"SHOT {shot} frames {f0}-{f1} ({(f1 - f0 + 1) / 30:.2f}s)")
     if mode in ("preview", "ftest"):

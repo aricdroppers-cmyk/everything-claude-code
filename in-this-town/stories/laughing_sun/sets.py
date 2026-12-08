@@ -47,7 +47,8 @@ def sky(state="day"):
 def build_town(state="day", center_props=True, seed=7):
     night = state in ("dark", "dawn")
     T = LS.build_town(night=night, mystery=False, tall_floors=3, gma_floors=2, gus_floors=1, mayor_floors=7,
-                      bg_floors=(2, 3, 3, 4, 5, 6), dog_house=False, sky=False, center_props=center_props, seed=seed)
+                      bg_floors=(2, 3, 3, 4, 5, 6), dog_house=False, sky=False, center_props=center_props, seed=seed,
+                      extra_avoid=[(HILL[0] - 42, HILL[0] + 42, HILL[1] - 42, HILL[1] + 42)])
     T.sun_light = sky(state)
     # keep clouds off the sun's face (seen from the street)
     import mathutils

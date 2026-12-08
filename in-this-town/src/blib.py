@@ -19,6 +19,13 @@ EXPRS = ["neutral", "happy", "surprised", "smug", "worried", "determined", "susp
 ATLAS_ROWS = 6
 
 # ---------------------------------------------------------------- palette
+def shash(s):
+    """Stable string hash (Python's hash() is randomised per process -> chunks rendered in different processes
+    would disagree on 'random' shapes/blinks)."""
+    import zlib
+    return zlib.crc32(str(s).encode()) & 0xFFFF
+
+
 def hex2lin(h):
     h = h.lstrip("#")
     c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -196,6 +203,8 @@ def sun(rot=(50, 0, 35), strength=2.6, color=(1.0, 0.96, 0.9), angle=1.2):
     d = bpy.data.lights.new("Sun", "SUN")
     d.energy = strength
     d.color = color
+    if os.environ.get("EE_SUNANGLE"):
+        angle = float(os.environ["EE_SUNANGLE"])
     d.angle = math.radians(angle)
     o = bpy.data.objects.new("Sun", d)
     bpy.context.collection.objects.link(o)
@@ -219,6 +228,8 @@ _MATS = {}
 
 
 def mat(color, rough=0.45, emit=0.0, metal=0.0, name=None, alpha=1.0, spec=0.4):
+    if isinstance(color, str) and color in TEX_AUTO and not emit and alpha >= 1 and name is None:
+        return tex_mat(TEX_AUTO[color], color, rough=max(rough, 0.6))
     key = (color if isinstance(color, str) else tuple(color), rough, emit, metal, alpha)
     if key in _MATS and name is None:
         return _MATS[key]
@@ -238,6 +249,135 @@ def mat(color, rough=0.45, emit=0.0, metal=0.0, name=None, alpha=1.0, spec=0.4):
         m.surface_render_method = "BLENDED"
     m.diffuse_color = c
     _MATS[key] = m
+    return m
+
+
+# ---------------------------------------------------------------- procedural surface textures
+# Palette names listed here get a textured material automatically (object-space coords, so moving sets don't swim).
+TEX_AUTO = {"grass": "grass", "grass2": "grass", "road": "asphalt", "sidewalk": "pavers", "stone": "cobble",
+            "wood": "wood", "darkwood": "wood", "brick": "bricks"}
+_TEXMATS = {}
+
+
+def _nodes(m):
+    nt = m.node_tree
+    return nt, nt.nodes, nt.links, nt.nodes["Principled BSDF"]
+
+
+def _coords(nt, scale):
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = scale if isinstance(scale, tuple) else (scale, scale, scale)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    return mp.outputs["Vector"]
+
+
+def _ramp(nt, fac, c1, c2, p1=0.3, p2=0.7):
+    r = nt.nodes.new("ShaderNodeValToRGB")
+    r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = p1, p2
+    r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = c1, c2
+    nt.links.new(fac, r.inputs["Fac"])
+    return r.outputs["Color"]
+
+
+def _shade(c, k):
+    return (c[0] * k, c[1] * k, c[2] * k, 1.0)
+
+
+def _bump(nt, height, b, strength=0.4, dist=0.05):
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = strength
+    bp.inputs["Distance"].default_value = dist
+    nt.links.new(height, bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+
+
+def tex_mat(kind, color, rough=0.8, scale=1.0):
+    """Cheap procedural looks: grass, asphalt, pavers, cobble, wood, bricks, plaster, shingles."""
+    key = (kind, color if isinstance(color, str) else tuple(color), rough, scale)
+    if key in _TEXMATS:
+        return _TEXMATS[key]
+    if os.environ.get("EE_NOTEX") == "1":
+        return mat(color, rough=rough)
+    c = col(color)
+    m = bpy.data.materials.new(f"T_{kind}_{len(_TEXMATS)}")
+    m.use_nodes = True
+    nt, N, L, b = _nodes(m)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Specular IOR Level"].default_value = 0.25
+    m.diffuse_color = c
+    if kind == "grass":
+        v = _coords(nt, 0.18 * scale)
+        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 3
+        L.new(v, nz.inputs["Vector"])
+        big = _ramp(nt, nz.outputs["Fac"], _shade(c, 0.72), _shade(c, 1.18), 0.3, 0.7)
+        v2 = _coords(nt, 6.0 * scale)
+        fine = N.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 3.0; fine.inputs["Detail"].default_value = 1
+        L.new(v2, fine.inputs["Vector"])
+        mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"
+        mx.inputs["Factor"].default_value = 0.25
+        L.new(big, mx.inputs[6]); L.new(_ramp(nt, fine.outputs["Fac"], (0.8, 0.8, 0.8, 1), (1.1, 1.1, 1.1, 1), 0.4, 0.6), mx.inputs[7])
+        L.new(mx.outputs[2], b.inputs["Base Color"])
+    elif kind == "asphalt":
+        v = _coords(nt, 0.5 * scale)
+        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.2; nz.inputs["Detail"].default_value = 2
+        L.new(v, nz.inputs["Vector"])
+        base = _ramp(nt, nz.outputs["Fac"], _shade(c, 0.85), _shade(c, 1.08), 0.35, 0.65)
+        v2 = _coords(nt, 30.0 * scale)
+        fine = N.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 2.0
+        L.new(v2, fine.inputs["Vector"])
+        mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = 0.35
+        L.new(base, mx.inputs[6]); L.new(_ramp(nt, fine.outputs["Fac"], (0.75, 0.75, 0.75, 1), (1.15, 1.15, 1.15, 1), 0.3, 0.7), mx.inputs[7])
+        L.new(mx.outputs[2], b.inputs["Base Color"])
+    elif kind in ("pavers", "bricks", "shingles"):
+        sc = {"pavers": 1.6, "bricks": 4.0, "shingles": 2.2}[kind] * scale
+        v = _coords(nt, sc)
+        if kind == "shingles":  # rows run along X, stacked along Z (roof slope)
+            sep = N.new("ShaderNodeSeparateXYZ"); L.new(v, sep.inputs[0])
+            cmb = N.new("ShaderNodeCombineXYZ")
+            L.new(sep.outputs["X"], cmb.inputs["X"]); L.new(sep.outputs["Z"], cmb.inputs["Y"])
+            v = cmb.outputs[0]
+        br = N.new("ShaderNodeTexBrick")
+        br.inputs["Scale"].default_value = 1.0
+        br.inputs["Color1"].default_value = _shade(c, 1.04)
+        br.inputs["Color2"].default_value = _shade(c, 0.9)
+        br.inputs["Mortar"].default_value = _shade(c, 0.62 if kind != "shingles" else 0.55)
+        br.inputs["Mortar Size"].default_value = 0.035 if kind != "bricks" else 0.05
+        br.inputs["Brick Width"].default_value = 1.0 if kind == "pavers" else (0.6 if kind == "bricks" else 0.8)
+        br.inputs["Row Height"].default_value = 0.5 if kind == "pavers" else (0.25 if kind == "bricks" else 0.42)
+        br.offset = 0.5
+        L.new(v, br.inputs["Vector"])
+        L.new(br.outputs["Color"], b.inputs["Base Color"])
+        _bump(nt, br.outputs["Fac"], b, strength=0.35, dist=0.02)
+    elif kind == "cobble":
+        v = _coords(nt, 1.3 * scale)
+        vo = N.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 1.0
+        L.new(v, vo.inputs["Vector"])
+        vc = N.new("ShaderNodeTexVoronoi"); vc.inputs["Scale"].default_value = 1.0
+        L.new(v, vc.inputs["Vector"])
+        stone = _ramp(nt, vc.outputs["Distance"], _shade(c, 0.9), _shade(c, 1.08), 0.0, 1.0)
+        edge = N.new("ShaderNodeMapRange"); edge.inputs["From Min"].default_value = 0.0; edge.inputs["From Max"].default_value = 0.07
+        L.new(vo.outputs["Distance"], edge.inputs["Value"])
+        mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"
+        L.new(edge.outputs["Result"], mx.inputs["Factor"])
+        mx.inputs[6].default_value = _shade(c, 0.55)
+        L.new(stone, mx.inputs[7])
+        L.new(mx.outputs[2], b.inputs["Base Color"])
+        _bump(nt, edge.outputs["Result"], b, strength=0.5, dist=0.03)
+    elif kind == "wood":
+        v = _coords(nt, (0.6 * scale, 6.0 * scale, 0.6 * scale))
+        wv = N.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "X"
+        wv.inputs["Scale"].default_value = 1.5; wv.inputs["Distortion"].default_value = 4.0; wv.inputs["Detail"].default_value = 2
+        L.new(v, wv.inputs["Vector"])
+        L.new(_ramp(nt, wv.outputs["Fac"], _shade(c, 0.85), _shade(c, 1.08), 0.2, 0.8), b.inputs["Base Color"])
+    elif kind == "plaster":
+        v = _coords(nt, 0.9 * scale)
+        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 3
+        L.new(v, nz.inputs["Vector"])
+        L.new(_ramp(nt, nz.outputs["Fac"], _shade(c, 0.95), _shade(c, 1.03), 0.35, 0.65), b.inputs["Base Color"])
+    else:
+        b.inputs["Base Color"].default_value = c
+    _TEXMATS[key] = m
     return m
 
 
@@ -340,11 +480,14 @@ def face_material():
 _BLOB = None
 
 
-def blob_mat(strength=0.42):
-    """Soft round contact shadow: black with alpha falling off radially (object space, radius 1)."""
+def blob_mat(strength=None):
+    """Soft round contact shadow: black with alpha falling off radially (object space, radius 1).
+    With real shadows on it only darkens the contact area a little."""
     global _BLOB
     if _BLOB:
         return _BLOB
+    if strength is None:
+        strength = 0.42 if os.environ.get("EE_NOSHADOW") else 0.2
     m = bpy.data.materials.new("BlobShadow")
     m.use_nodes = True
     nt = m.node_tree
@@ -490,7 +633,7 @@ def wedge_roof(name, w, d, h, loc, color="red", overhang=0.25, parent=None):
     bev.width = 0.06
     bev.segments = 2
     bev.limit_method = "ANGLE"
-    o.data.materials.append(mat(color, rough=0.5))
+    o.data.materials.append(tex_mat("shingles", color, rough=0.6))
     if parent:
         o.parent = parent
     return o
@@ -641,7 +784,7 @@ class Char:
                 cyl(name + "_lens", 0.105, 0.035, (s * 0.165, -hd / 2 - 0.035, hz + 0.05), "glass", parent=self.neck, rot=(math.pi / 2, 0, 0), bevel=0,
                     material=mat("#DDEEFF", rough=0.05, alpha=0.18))
             rbox(name + "_glb", (0.1, 0.03, 0.03), (0, -hd / 2 - 0.04, hz + 0.08), "black", bevel=0, parent=self.neck)
-        self._blink_seed = random.Random(hash(name) & 0xFFFF)
+        self._blink_seed = random.Random(shash(name))
         self.blob = blob_shadow(name, self.root, radius=0.62, sx=1.0, sy=0.75)
 
     # --- expression helpers
@@ -785,7 +928,7 @@ ROOFS = ["red", "blue", "#E2563B", "#3D7BE0", "#E04A6A", "#2E9E6E"]
 def floor_module(name, w=5.0, d=4.4, h=2.6, wall="cream", trim="white", shutter="blue", win_glow=0.0, ground=False, door_color="yellow"):
     """One storey with windows; origin at bottom center. Returns joined object (single mesh)."""
     parts = []
-    parts.append(rbox(name + "_w", (w, d, h), (0, 0, 0), wall, bevel=0.06, origin="bottom"))
+    parts.append(rbox(name + "_w", (w, d, h), (0, 0, 0), wall, bevel=0.06, origin="bottom", material=tex_mat("plaster", wall, rough=0.7)))
     parts.append(rbox(name + "_t", (w + 0.16, d + 0.16, 0.18), (0, 0, h - 0.09), trim, bevel=0.04))
     nwin = max(1, int(w // 1.8))
     xs = [(-w / 2 + w * (i + 0.5) / nwin) for i in range(nwin)]
@@ -886,6 +1029,8 @@ class Tower:
         self.newfloor.parent = self.root
         self.newfloor.hide_render = True
         self.floors = floors
+        for o in [self.ground, self.upper] + list(self.roof_p.children):
+            o["bgin"] = 1
 
     def set_floors(self, n, frame=None):
         self.floors = n
@@ -945,7 +1090,7 @@ def tree(name, loc, s=1.0, kind="round"):
     R = empty(name, loc)
     R.scale = (s, s, s)
     cyl(name + "_tr", 0.22, 1.4, (0, 0, 0), "trunk", verts=8, parent=R, bevel=0.03)
-    rng = random.Random(hash(name) & 0xFFFF)
+    rng = random.Random(shash(name))
     if kind == "round":
         lm = mat("leaf", rough=0.6)
         lm2 = mat("leaf2", rough=0.6)
@@ -1253,3 +1398,360 @@ def render_frames(out_dir, f0, f1, step=1):
     sc.frame_step = step
     sc.render.filepath = os.path.join(out_dir, "")
     bpy.ops.render.render(animation=True)
+
+
+# ---------------------------------------------------------------- crowds & set dressing
+SHIRTS = ["red", "blue", "yellow", "teal", "orange", "pink", "purple", "#3BB273", "white", "#FF6B6B", "#7B5CD6", "#2E9E6E", "#F2994A"]
+PANTS = ["navy", "#5A4A3A", "#30333C", "#2F5FB0", "#6E5AA0", "#3A3A44"]
+SKINS = ["skin", "skin2", "skin3", "#F0C8A8", "#E0AC80"]
+HAIRS = ["hair", "hairblack", "#E0B050", "#C0602A", "#E3E3E8", "#3A2414"]
+
+
+def random_char(name, loc, rot_z=0.0, rng=None, scale=1.0):
+    r = rng or random.Random(shash(name))
+    return Char(name, shirt=r.choice(SHIRTS), pants=r.choice(PANTS), skin=r.choice(SKINS), hair=r.choice(HAIRS),
+                hair_style=r.choice(["short", "short", "short", "bun", "bald"]), hat=r.choice([None, None, None, "cap"]),
+                hat_color=r.choice(["red", "blue", "yellow", "white"]), loc=loc, rot_z=rot_z, scale=scale,
+                extra="glasses" if r.random() < 0.12 else None)
+
+
+def crowd(name, f0, f1, spots, face=None, mood="idle", seed=0, exprs=("happy", "neutral", "happy", "surprised", "smug"), scale=1.0,
+          keep=None):
+    """Populate many townsfolk. spots: list of (x, y, z). face: (x, y) they all look toward (else random-ish).
+    mood: 'idle' | 'cheer' (arms up, hops) | 'panic' (arms flail, jitter) | 'look' (heads turn to face).
+    Returns the Char list. keep: optional list to append to."""
+    rng = random.Random(seed)
+    out = [] if keep is None else keep
+    for i, (x, y, z) in enumerate(spots):
+        if face is not None:
+            ang = math.atan2(face[1] - y, face[0] - x) + math.pi / 2 + rng.uniform(-0.25, 0.25)
+        else:
+            ang = rng.uniform(0, 2 * math.pi)
+        c = random_char(f"{name}{i}", (x, y, z), rot_z=ang, rng=rng, scale=scale * rng.uniform(0.92, 1.06))
+        c.root["extra"] = 1
+        e = rng.choice(exprs)
+        c.expr(f0, e, variant=rng.randint(0, 2))
+        ph = rng.uniform(0, 6.28)
+        sp = rng.uniform(0.8, 1.25)
+        step = 6
+        for f in range(f0, f1 + 1, step):
+            t = (f - f0) / FPS * sp + ph
+            if mood == "cheer":
+                up = 0.5 + 0.5 * math.sin(t * 5)
+                key(c.hips, "location", f, (0, 0, 0.82 + 0.12 * max(0, math.sin(t * 5))))
+                key(c.arm_l, "rotation_euler", f, (0, 0, math.radians(-150 - 20 * up)))
+                key(c.arm_r, "rotation_euler", f, (0, 0, math.radians(150 + 20 * up)))
+            elif mood == "panic":
+                key(c.hips, "location", f, (0.06 * math.sin(t * 9), 0, 0.82 + 0.05 * abs(math.sin(t * 9))))
+                key(c.arm_l, "rotation_euler", f, (math.radians(-120 + 50 * math.sin(t * 11)), 0, math.radians(-30)))
+                key(c.arm_r, "rotation_euler", f, (math.radians(-120 + 50 * math.cos(t * 10)), 0, math.radians(30)))
+            else:
+                key(c.hips, "location", f, (0, 0, 0.82 + 0.018 * math.sin(t * 4)))
+                key(c.arm_l, "rotation_euler", f, (math.radians(4 * math.sin(t * 2)), math.radians(-6), 0))
+                key(c.arm_r, "rotation_euler", f, (math.radians(-4 * math.sin(t * 2)), math.radians(6), 0))
+                key(c.neck, "rotation_euler", f, (0, 0, math.radians(14 * math.sin(t * 0.9))))
+        out.append(c)
+    return out
+
+
+def scatter_spots(center, w, d, n, seed=0, min_gap=0.9, z=0.16, rot=0.0):
+    """Jittered grid inside a w x d rectangle (rotated by rot) -> list of (x, y, z)."""
+    rng = random.Random(seed)
+    cols = max(1, int(math.sqrt(n * w / d)))
+    rows = max(1, math.ceil(n / cols))
+    sx, sy = w / cols, d / rows
+    pts = []
+    ca, sa = math.cos(rot), math.sin(rot)
+    for i in range(rows):
+        for j in range(cols):
+            if len(pts) >= n:
+                break
+            lx = -w / 2 + (j + 0.5) * sx + rng.uniform(-0.3, 0.3) * sx + (0.25 * sx if i % 2 else 0)
+            ly = -d / 2 + (i + 0.5) * sy + rng.uniform(-0.3, 0.3) * sy
+            pts.append((center[0] + lx * ca - ly * sa, center[1] + lx * sa + ly * ca, z))
+    return pts
+
+
+def _catenary(p0, p1, sag, n):
+    a, b = Vector(p0), Vector(p1)
+    return [a.lerp(b, i / (n - 1)) - Vector((0, 0, sag * 4 * (i / (n - 1)) * (1 - i / (n - 1)))) for i in range(n)]
+
+
+def wire(name, pts, r=0.025, color="#2A2A30"):
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = r
+    cu.bevel_resolution = 1
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for p_, v in zip(sp.points, pts):
+        p_.co = (v.x, v.y, v.z, 1)
+    o = link(bpy.data.objects.new(name, cu))
+    o.data.materials.append(mat(color, rough=0.6))
+    o.visible_shadow = False
+    return o
+
+
+BULB_COLS = ["#FFD447", "#FF6B6B", "#6CC6FF", "#8BE06C", "#FFA94D", "#F7F5F0"]
+
+
+def string_lights(name, p0, p1, n=14, sag=0.8, glow=3.0, colors=None, r=0.11):
+    """Festoon of glowing bulbs between two points (joined into one mesh per colour)."""
+    pts = _catenary(p0, p1, sag, 32)
+    wire(name + "_w", pts)
+    cols = colors or BULB_COLS
+    groups = {}
+    for i, p in enumerate(_catenary(p0, p1, sag, n)):
+        groups.setdefault(cols[i % len(cols)], []).append(sphere(name + "_b", r, (p.x, p.y, p.z - r), parent=None, subdiv=2,
+                                                                  material=mat(cols[i % len(cols)], emit=glow)))
+    out = []
+    for c_, objs in groups.items():
+        o = join_apply(objs, name + "_bulbs")
+        o.visible_shadow = False
+        out.append(o)
+    return out
+
+
+FLAG_COLS = ["#E23B33", "#FFD447", "#2F6FD6", "#3BB273", "#F59A3B", "#F4A8BC", "#8A5CD6"]
+
+
+def bunting(name, p0, p1, n=12, sag=0.6, size=0.45, colors=None):
+    """Triangular pennant flags hanging from a string."""
+    pts = _catenary(p0, p1, sag, 32)
+    wire(name + "_w", pts, r=0.018, color="white")
+    cols = colors or FLAG_COLS
+    d = (Vector(p1) - Vector(p0)).normalized()
+    groups = {}
+    for i, p in enumerate(_catenary(p0, p1, sag, n)[:-1]):
+        me = bpy.data.meshes.new(name + "_f")
+        a = p - d * size * 0.45
+        b = p + d * size * 0.45
+        c_ = p - Vector((0, 0, size))
+        me.from_pydata([tuple(a), tuple(b), tuple(c_)], [], [(0, 1, 2)])
+        o = link(bpy.data.objects.new(name + "_f", me))
+        so = o.modifiers.new("s", "SOLIDIFY")
+        so.thickness = 0.02
+        groups.setdefault(cols[i % len(cols)], []).append(o)
+        o.data.materials.append(mat(cols[i % len(cols)], rough=0.7))
+    return [join_apply(v, name + "_flags") for v in groups.values()]
+
+
+def flower_box(name, loc, w=1.0, rot_z=0.0, colors=("#FF6B6B", "#FFD447", "#F4A8BC", "#FFFFFF")):
+    R = empty(name, loc, rot=(0, 0, rot_z))
+    rbox(name + "_bx", (w, 0.3, 0.25), (0, 0, 0), "wood", bevel=0.03, origin="bottom", parent=R)
+    rng = random.Random(shash(name))
+    for i in range(int(w / 0.18)):
+        x = -w / 2 + 0.1 + i * 0.18
+        sphere(name + "_lf", 0.11, (x, 0, 0.3), "leaf", parent=R, subdiv=1)
+        sphere(name + "_fl", 0.07, (x + 0.04, -0.06, 0.38 + rng.uniform(0, 0.06)), parent=R, subdiv=1,
+               material=mat(rng.choice(colors), rough=0.5))
+    return R
+
+
+def bench(name, loc, rot_z=0.0):
+    R = empty(name, loc, rot=(0, 0, rot_z))
+    for z, y in ((0.45, 0), (0.75, 0.22)):
+        rbox(name + "_s", (1.8, 0.4 if z < 0.5 else 0.08, 0.08 if z < 0.5 else 0.4), (0, y, z), "wood", bevel=0.02, parent=R)
+    for x in (-0.75, 0.75):
+        rbox(name + "_l", (0.08, 0.4, 0.45), (x, 0, 0), "black", bevel=0.01, origin="bottom", parent=R)
+    return R
+
+
+def skyline(name, center=(0, 0), r0=90, r1=170, n=90, seed=0, night=False, arc=(0, 360), floors=(1, 4), tree_ratio=0.35, z=0.0):
+    """Cheap background town filling the horizon: simple houses + trees scattered in a ring, joined per material."""
+    rng = random.Random(seed)
+    byc = {}
+    a0, a1 = math.radians(arc[0]), math.radians(arc[1])
+    for i in range(n):
+        a = rng.uniform(a0, a1)
+        rr = rng.uniform(r0, r1)
+        x, y = center[0] + math.cos(a) * rr, center[1] + math.sin(a) * rr
+        rot = rng.uniform(0, math.pi)
+        if rng.random() < tree_ratio:
+            s = rng.uniform(1.4, 2.6)
+            byc.setdefault("trunk", []).append(cyl(name + "t", 0.35 * s, 1.6 * s, (x, y, z), "trunk", verts=6, bevel=0))
+            byc.setdefault("leaf" if rng.random() < 0.5 else "leaf2", []).append(
+                sphere(name + "l", 1.3 * s, (x, y, z + 2.4 * s), "leaf", subdiv=1))
+            continue
+        fl = rng.randint(*floors)
+        w, d, h = rng.uniform(4, 6.5), rng.uniform(4, 6), 2.6 * fl
+        wall = rng.choice(WALLS)
+        byc.setdefault(wall, []).append(rbox(name + "h", (w, d, h), (x, y, z), wall, bevel=0.0, origin="bottom", rot=(0, 0, rot)))
+        roofc = rng.choice(ROOFS)
+        rf = wedge_roof(name + "r", w, d, 1.5, (x, y, z + h), roofc)
+        rf.rotation_euler = (0, 0, rot)
+        for md in list(rf.modifiers):
+            if md.type == "BEVEL":
+                rf.modifiers.remove(md)
+        byc.setdefault("roof_" + roofc, []).append(rf)
+        # window strips (lit at night)
+        for k in range(fl):
+            for side in (-1, 1):
+                ox, oy = -math.sin(rot) * side * (d / 2 + 0.03), math.cos(rot) * side * (d / 2 + 0.03)
+                byc.setdefault("win", []).append(rbox(name + "w", (w * 0.7, 0.06, 0.8), (x + ox, y + oy, z + 1.0 + k * 2.6), "glass", bevel=0,
+                                                      rot=(0, 0, rot), material=mat("#FFE9A8" if night else "#9CCBEA", rough=0.1,
+                                                                                    emit=1.3 if night else 0.0)))
+    out = []
+    for k, objs in byc.items():
+        o = join_apply(objs, f"{name}_{k}")
+        out.append(o)
+    return out
+
+
+
+def house_grid(name, x0, x1, y0, y1, dx=7.5, dy=14.0, avoid=(), seed=0, night=False, floors=(1, 3), z=0.0, roads=True,
+               tree_ratio=0.18, max_n=600, inside=None, pad=3.5):
+    """Dense background neighbourhood: rows of simple houses (facing alternate streets) + streets.
+    Each house/tree is one object tagged ['bg'] so shots can hide any that block the camera (see cull_extras).
+    avoid: list of (xmin, xmax, ymin, ymax) rectangles to keep empty; inside: optional (cx, cy, R) disc."""
+    rng = random.Random(seed)
+    out, road_parts = [], []
+    n = 0
+    wmat = mat("#FFE9A8" if night else "#9CCBEA", rough=0.1, emit=1.3 if night else 0.0)
+
+    def blocked(x, y, pad=pad):
+        if inside is not None and math.hypot(x - inside[0], y - inside[1]) > inside[2]:
+            return True
+        return any(a - pad < x < b + pad and c - pad < y < d + pad for a, b, c, d in avoid)
+
+    def tag(o):
+        o["bg"] = 1
+        out.append(o)
+
+    y = y0
+    row = 0
+    while y <= y1 and n < max_n:
+        face = math.pi if row % 2 else 0.0
+        if roads and row % 2 == 0:
+            ry = y - dy / 2
+            x = x0
+            while x < x1:
+                if not blocked(x + 5, ry, pad=4):
+                    road_parts.append(rbox(name + "rd", (10.2, 5.0, 0.05), (x + 5, ry, z), "road", bevel=0, origin="bottom"))
+                x += 10
+        x = x0 + (rng.uniform(0, dx) if row % 2 else 0)
+        while x <= x1 and n < max_n:
+            jx, jy = x + rng.uniform(-0.8, 0.8), y + rng.uniform(-0.8, 0.8)
+            x += dx
+            if blocked(jx, jy):
+                continue
+            if rng.random() < tree_ratio:
+                s_ = rng.uniform(1.0, 1.6)
+                parts = [cyl(name + "t", 0.3 * s_, 1.5 * s_, (jx, jy, z), "trunk", verts=6, bevel=0),
+                         sphere(name + "l", 1.25 * s_, (jx, jy, z + 2.3 * s_), "leaf" if rng.random() < 0.5 else "leaf2", subdiv=1)]
+                tag(join_apply(parts, name + "_tree"))
+                continue
+            fl = rng.randint(*floors)
+            w, d, h = rng.uniform(4.5, 6.0), rng.uniform(4.2, 5.2), 2.6 * fl
+            wall = rng.choice(WALLS)
+            parts = [rbox(name + "h", (w, d, h), (jx, jy, z), wall, bevel=0.0, origin="bottom", rot=(0, 0, face),
+                          material=tex_mat("plaster", wall, rough=0.7))]
+            rf = wedge_roof(name + "r", w, d, 1.5, (jx, jy, z + h), rng.choice(ROOFS))
+            rf.rotation_euler = (0, 0, face)
+            for md in list(rf.modifiers):
+                if md.type == "BEVEL":
+                    rf.modifiers.remove(md)
+            parts.append(rf)
+            sgn = -1 if row % 2 == 0 else 1
+            for k in range(fl):
+                for wx in (-w * 0.25, w * 0.25):
+                    parts.append(rbox(name + "w", (0.9, 0.08, 1.0), (jx + wx, jy + sgn * (d / 2 + 0.02), z + 1.2 + k * 2.6), "glass",
+                                      bevel=0, material=wmat))
+            parts.append(rbox(name + "d", (0.9, 0.08, 1.7), (jx, jy + sgn * (d / 2 + 0.02), z), rng.choice(["yellow", "red", "blue", "white"]),
+                              bevel=0, origin="bottom"))
+            tag(join_apply(parts, name + "_house"))
+            n += 1
+        y += dy / 2
+        row += 1
+    if road_parts:
+        out.append(join_apply(road_parts, name + "_roads"))
+    return out
+
+
+def cull_extras(f0, f1, radius=3.4, step=4, verbose=True):
+    """Per shot: hide crowd extras (root['extra']) that come within `radius` of the camera or sit just in front of the
+    lens, and background houses/trees (['bg']) whose padded box holds the camera or blocks the first 6 m of the view.
+    Evaluated frame by frame (sets can move, e.g. the flipping coin)."""
+    sc = bpy.context.scene
+    cam = sc.camera
+    if cam is None:
+        return 0
+    roots = [o for o in sc.objects if o.get("extra")]
+    bgs = [o for o in sc.objects if o.get("bg")]
+    hide_r, hide_b = set(), set()
+    for f in list(range(f0, f1 + 1, step)) + [f1]:
+        sc.frame_set(f)
+        mw = cam.matrix_world.copy()
+        c = mw.translation.copy()
+        fwd = (mw.to_3x3() @ Vector((0, 0, -1))).normalized()
+        ray = [c + fwd * (k * 0.5) for k in range(13)]
+        for o in roots:
+            if o.name in hide_r:
+                continue
+            p = o.matrix_world.translation + Vector((0, 0, 1.6 * o.scale.z))
+            d = p - c
+            ahead = d.dot(fwd)
+            lateral = (d - fwd * ahead).length
+            if d.length < radius or (0 < ahead < 6.0 and lateral < 0.9 + ahead * 0.12):
+                hide_r.add(o.name)
+        for o in bgs:
+            if o.name in hide_b:
+                continue
+            inv = o.matrix_world.inverted()
+            bb = o.bound_box
+            lo = Vector((min(v[0] for v in bb), min(v[1] for v in bb), min(v[2] for v in bb))) - Vector((1.0, 1.0, 1.0))
+            hi = Vector((max(v[0] for v in bb), max(v[1] for v in bb), max(v[2] for v in bb))) + Vector((1.0, 1.0, 1.0))
+            for q in ray:
+                ql = inv @ q
+                if lo.x < ql.x < hi.x and lo.y < ql.y < hi.y and lo.z < ql.z < hi.z:
+                    hide_b.add(o.name)
+                    break
+    # a camera that ends up inside a building hides that building
+    for o in [o for o in sc.objects if o.get("bgin") and not o.hide_render]:
+        bb = o.bound_box
+        lo = Vector((min(v[0] for v in bb), min(v[1] for v in bb), min(v[2] for v in bb))) - Vector((0.25, 0.25, 0.25))
+        hi = Vector((max(v[0] for v in bb), max(v[1] for v in bb), max(v[2] for v in bb))) + Vector((0.25, 0.25, 0.25))
+        for f in list(range(f0, f1 + 1, step)) + [f1]:
+            sc.frame_set(f)
+            ql = o.matrix_world.inverted() @ cam.matrix_world.translation
+            if lo.x < ql.x < hi.x and lo.y < ql.y < hi.y and lo.z < ql.z < hi.z:
+                hide_b.add(o.name)
+                break
+    for nm in hide_r:
+        o = bpy.data.objects[nm]
+        for ch in [o] + list(o.children_recursive):
+            ch.hide_render = True
+    for nm in hide_b:
+        bpy.data.objects[nm].hide_render = True
+    sc.frame_set(f0)
+    if verbose:
+        print("cull_extras: hid", len(hide_r), "of", len(roots), "extras;", len(hide_b), "of", len(bgs), "bg objects")
+    return len(hide_r)
+
+
+def auto_idle(f0, f1, verbose=True):
+    """Give every character whose body isn't animated a subtle breathing bob + arm sway, so nobody stands frozen."""
+    sc = bpy.context.scene
+    n = 0
+    for root in [o for o in sc.objects if o.get("is_char")]:
+        name = root.name
+        kids = {c.name: c for c in root.children_recursive}
+        hips = kids.get(name + "_hips")
+        if hips is None or (hips.animation_data and hips.animation_data.action):
+            continue
+        rng = random.Random(shash(name))
+        ph, sp = rng.uniform(0, 6.28), rng.uniform(0.85, 1.15)
+        z0 = hips.location.z
+        arms = [kids.get(name + "_shL"), kids.get(name + "_shR")]
+        free_arms = [a for a in arms if a is not None and not (a.animation_data and a.animation_data.action)]
+        base = {a.name: tuple(a.rotation_euler) for a in free_arms}
+        for f in range(f0, f1 + 1, 8):
+            t = (f - f0) / FPS * sp + ph
+            key(hips, "location", f, (hips.location.x, hips.location.y, z0 + 0.014 * math.sin(t * 3.6)))
+            for k, a in enumerate(free_arms):
+                b0 = base[a.name]
+                key(a, "rotation_euler", f, (b0[0] + math.radians(3.5 * math.sin(t * 1.8 + k)), b0[1], b0[2]))
+        n += 1
+    if verbose:
+        print("auto_idle:", n)
+    return n

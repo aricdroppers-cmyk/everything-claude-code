@@ -132,6 +132,17 @@ def build_town(state="night", seed=5, flipped_side=True):
         for i, x in enumerate((-18, 18)):
             m = B.Tower(f"under{i}", (x, -20, -COIN_T - 0.16), floors=2, w=7, d=6, wall="#F7F0E1", roof="gold", trim="gold", win_glow=glow)
             m.root.rotation_euler = (math.pi, 0, 0)
+    # fill the empty quarters of the coin with more houses + dress the main street
+    av = [(-50, 50, -6.5, 6.5), (-6.5, 6.5, -50, 50), (-36, 36, 7, 15.5), (-36, 36, -15.5, -7), (-4.5, 4.5, 18, 30),
+          (LAKE[0] - 9, LAKE[0] + 9, LAKE[1] - 9, LAKE[1] + 9), (16, 28, 19, 31), (HAMMOCK[0] - 4, HAMMOCK[0] + 4, HAMMOCK[1] - 3, HAMMOCK[1] + 3)]
+    for (x, y) in ((10, 30), (18, 33), (-8, 32), (-14, 18), (30, -22), (-14, -25), (10, -28), (22, -16)):
+        av.append((x - 1.2, x + 1.2, y - 1.2, y + 1.2))
+    B.house_grid("cg", -40, 40, -38, 38, dx=7.0, dy=10.0, avoid=av, seed=seed + 20, night=state != "day", floors=(1, 2), roads=False,
+                 tree_ratio=0.25, inside=(0, 0, 36.5), z=0.0, pad=1.6)
+    for i, x in enumerate((-19, 3, 26)):
+        B.bunting(f"fbn{i}", (x, -5.4, 4.6), (x, 5.4, 4.6), n=13, sag=0.6)
+    for i, (xa, xb) in enumerate(((-16, -4), (8, 20))):
+        B.string_lights(f"fsl{i}", (xa, 4.6, 3.2), (xb, 4.6, 3.2), n=12, sag=0.5, glow=4.0 if state != "day" else 2.0)
     T.root = B.empty("coin_root", (0, 0, -COIN_T / 2))
     for o in set(bpy.data.objects) - before:
         if o.parent is None and o is not T.root:
