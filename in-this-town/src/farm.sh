@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: WORKERS=4 THREADS=1 MINMEM=5000 STAGGER=50 src/farm.sh <story_dir> [chunks_per_shot] [shots...]
+# usage (4 cores, 14 GB): WORKERS=2 THREADS=2 MINMEM=5000 STAGGER=45 src/farm.sh <story_dir> [chunks_per_shot] [shots...]
 # Renders final frames in parallel; resumable (existing frames are skipped, finished chunks are marked done).
 # Starts are serialised and staggered so scene-build memory peaks don't overlap; a chunk that gets killed
 # (out of memory) is retried in the next pass, until every chunk has finished (max 8 passes).
